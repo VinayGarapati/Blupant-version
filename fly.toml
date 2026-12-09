@@ -1,14 +1,14 @@
-# fly.toml app configuration file generated for blupant-version-nsdbiw on 2026-12-09T11:16:47Z
+# fly.toml app configuration file generated for blupant-version-nsdbiw on 2026-12-09T11:18:19Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
 app = 'blupant-version-nsdbiw'
-primary_region = 'iad'
+primary_region = 'sin'
 
 [build]
 [http_service]
-  internal_port = 8080
+  internal_port = 5000
   force_https = true
   auto_stop_machines = 'stop'
   auto_start_machines = true
