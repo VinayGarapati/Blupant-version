@@ -14,7 +14,8 @@ export function connectSocket() {
     return socket;
   }
 
-  socket = io('/', {
+  const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+  socket = io(apiUrl || '/', {
     path: '/socket.io',
     auth: { token },
     transports: ['websocket', 'polling'],
@@ -38,4 +39,3 @@ export function disconnectSocket() {
 export function getSocket() {
   return socket;
 }
-
