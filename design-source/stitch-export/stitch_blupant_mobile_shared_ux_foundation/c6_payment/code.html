@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C6 — Payment | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar + Step 6 of 6 -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-md flex flex-col gap-sm sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <div class="flex items-center gap-sm">
+          <a href="../c5-price-summary/PriceSummary.html" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="section" class="font-section text-section text-text">Payment</h1>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Step 6 of 6</span>
+      </div>
+      <div class="w-full h-1.5 rounded-pill bg-background overflow-hidden" role="progressbar" aria-valuenow="6" aria-valuemin="1" aria-valuemax="6">
+        <div class="w-full h-full bg-primary rounded-pill"></div>
+      </div>
+    </header>
+
+    <!-- Payment State Preview Bar -->
+    <div class="px-lg pt-md">
+      <div class="grid grid-cols-3 gap-xs p-xs rounded-lg bg-surface border border-border" role="tablist">
+        <button type="button" onclick="setPayState(&#39;checkout&#39;)" class="pay-tab min-h-[36px] rounded-md bg-primary text-on-primary font-caption text-caption">Checkout</button>
+        <button type="button" onclick="setPayState(&#39;success&#39;)" class="pay-tab min-h-[36px] rounded-md text-text-secondary font-caption text-caption">Success</button>
+        <button type="button" onclick="setPayState(&#39;failed&#39;)" class="pay-tab min-h-[36px] rounded-md text-text-secondary font-caption text-caption">Failed</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Checkout -->
+    <main id="pay-checkout" class="flex-1 flex flex-col gap-lg px-lg py-lg">
+      <!-- Amount & Reference Card -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex items-center justify-between">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Booking #BP-4920</span>
+          <span data-design-text-token="label" class="font-label text-label text-text">Prepaid booking total</span>
+        </div>
+        <span data-design-text-token="amount" class="font-amount text-amount text-primary tabular-nums">₹1,593</span>
+      </section>
+
+      <!-- Supported Payment Methods (Razorpay Handoff) -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Choose payment method</legend>
+
+        <label class="flex items-center justify-between min-h-[60px] px-lg py-md rounded-lg bg-primary-container border-2 border-primary cursor-pointer">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">qr_code_2</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">UPI (GPay, PhonePe, Paytm)</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Instant UPI app or ID</span>
+            </div>
+          </div>
+          <input type="radio" name="pay_method" value="upi" checked class="w-5 h-5 text-primary">
+        </label>
+
+        <label class="flex items-center justify-between min-h-[60px] px-lg py-md rounded-lg bg-surface border border-border cursor-pointer">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px] text-text-secondary" aria-hidden="true">credit_card</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Debit or Credit Card</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Visa, Mastercard, RuPay</span>
+            </div>
+          </div>
+          <input type="radio" name="pay_method" value="card" class="w-5 h-5 text-primary">
+        </label>
+
+        <label class="flex items-center justify-between min-h-[60px] px-lg py-md rounded-lg bg-surface border border-border cursor-pointer">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px] text-text-secondary" aria-hidden="true">account_balance</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Net Banking</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">All major Indian banks</span>
+            </div>
+          </div>
+          <input type="radio" name="pay_method" value="netbanking" class="w-5 h-5 text-primary">
+        </label>
+
+        <label class="flex items-center justify-between min-h-[60px] px-lg py-md rounded-lg bg-surface border border-border cursor-pointer">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px] text-text-secondary" aria-hidden="true">account_balance_wallet</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Supported Wallets</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Amazon Pay, Mobikwik</span>
+            </div>
+          </div>
+          <input type="radio" name="pay_method" value="wallet" class="w-5 h-5 text-primary">
+        </label>
+      </fieldset>
+
+      <div class="flex items-center justify-center gap-xs text-text-secondary">
+        <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">lock</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Secured by Razorpay • Prepaid only</span>
+      </div>
+    </main>
+
+    <!-- VIEW 2: Success -->
+    <main id="pay-success" class="hidden flex-1 flex-col items-center justify-center text-center gap-lg px-lg py-xl">
+      <div class="w-16 h-16 rounded-xl bg-success-container text-success flex items-center justify-center border border-border">
+        <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h2 data-design-text-token="heading" class="font-heading text-heading text-text">Payment received</h2>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary tabular-nums">₹1,593 paid for Booking #BP-4920</p>
+      </div>
+      <a href="../c7-finding-provider/FindingProvider.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label">
+        <span data-design-text-token="label">Find available provider</span>
+      </a>
+    </main>
+
+    <!-- VIEW 3: Failed / Verification Pending -->
+    <main id="pay-failed" class="hidden flex-1 flex-col items-center justify-center text-center gap-lg px-lg py-xl">
+      <div class="w-16 h-16 rounded-xl bg-error-container text-error flex items-center justify-center border border-border">
+        <span class="material-symbols-outlined text-[36px]" aria-hidden="true">error</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h2 data-design-text-token="heading" class="font-heading text-heading text-text">Payment not confirmed</h2>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+          We couldn&#39;t verify your payment yet. If any amount was debited, it will be reconciled before retry.
+        </p>
+      </div>
+      <button type="button" onclick="setPayState(&#39;checkout&#39;)" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label">
+        <span data-design-text-token="label">Check status &amp; retry</span>
+      </button>
+    </main>
+
+    <!-- Sticky Pay CTA (shown on checkout) -->
+    <footer id="pay-footer" class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <a href="../c7-finding-provider/FindingProvider.html" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed transition-colors duration-quick ease-quick">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+        <span data-design-text-token="label">Pay securely • ₹1,593</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setPayState(st) {
+      document.getElementById('pay-checkout').classList.toggle('hidden', st !== 'checkout');
+      document.getElementById('pay-checkout').classList.toggle('flex', st === 'checkout');
+      document.getElementById('pay-footer').classList.toggle('hidden', st !== 'checkout');
+      document.getElementById('pay-success').classList.toggle('hidden', st !== 'success');
+      document.getElementById('pay-success').classList.toggle('flex', st === 'success');
+      document.getElementById('pay-failed').classList.toggle('hidden', st !== 'failed');
+      document.getElementById('pay-failed').classList.toggle('flex', st === 'failed');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C15 — My Bookings | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-sm flex flex-col gap-md sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <h1 data-design-text-token="section" class="font-section text-section text-text">My bookings</h1>
+        <a href="../c1-choose-service/ChooseService.html" class="font-label text-label text-primary hover:underline">+ New booking</a>
+      </div>
+
+      <!-- 3 Tabs: Upcoming, Completed, Cancelled -->
+      <div class="grid grid-cols-3 gap-xs p-xs rounded-lg bg-background border border-border" role="tablist">
+        <button type="button" id="bk-tab-upcoming" onclick="setBkTab(&#39;upcoming&#39;)" class="min-h-[40px] rounded-md bg-primary text-on-primary font-caption text-caption font-semibold">Upcoming</button>
+        <button type="button" id="bk-tab-completed" onclick="setBkTab(&#39;completed&#39;)" class="min-h-[40px] rounded-md text-text-secondary font-caption text-caption font-semibold">Completed</button>
+        <button type="button" id="bk-tab-cancelled" onclick="setBkTab(&#39;cancelled&#39;)" class="min-h-[40px] rounded-md text-text-secondary font-caption text-caption font-semibold">Cancelled</button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-md px-lg py-lg pb-xxl">
+      <!-- TAB 1: Upcoming -->
+      <section id="bk-panel-upcoming" class="flex flex-col gap-md">
+        <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_hospital</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="label" class="font-label text-label text-text">Hospital Appointment</h2>
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-4920 • ₹1,593</span>
+              </div>
+            </div>
+            <span class="px-sm py-xs rounded-pill bg-success-container text-success font-caption text-caption">Assigned</span>
+          </div>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">12 Dec 2026 • 09:30 AM</span>
+          <div class="grid grid-cols-2 gap-sm pt-xs border-t border-border">
+            <a href="../c9-live-tracking/LiveTracking.html" class="inline-flex items-center justify-center min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label">Track provider</a>
+            <a href="../c16-cancel-booking/CancelBooking.html" class="inline-flex items-center justify-center min-h-[44px] rounded-md bg-surface border border-border text-error font-label text-label">Cancel</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: Completed -->
+      <section id="bk-panel-completed" class="hidden flex-col gap-md">
+        <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">medical_services</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="label" class="font-label text-label text-text">Nurse / Wound Dressing</h2>
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-4815 • ₹850</span>
+              </div>
+            </div>
+            <span class="px-sm py-xs rounded-pill bg-success-container text-success font-caption text-caption">Completed</span>
+          </div>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">04 Dec 2026 • 11:00 AM</span>
+          <div class="grid grid-cols-2 gap-sm pt-xs border-t border-border">
+            <a href="../c14-invoice/Invoice.html" class="inline-flex items-center justify-center min-h-[44px] rounded-md bg-primary-container text-primary font-label text-label">View invoice</a>
+            <a href="../s8-help-support/HelpAndSupport.html" class="inline-flex items-center justify-center min-h-[44px] rounded-md bg-surface border border-border text-text font-label text-label">Get help</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: Cancelled -->
+      <section id="bk-panel-cancelled" class="hidden flex-col gap-md">
+        <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded-md bg-error-container text-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="label" class="font-label text-label text-text">Hourly Assistance (2 hr)</h2>
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-4710 • ₹700</span>
+              </div>
+            </div>
+            <span class="px-sm py-xs rounded-pill bg-error-container text-error font-caption text-caption">Refunded</span>
+          </div>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">28 Nov 2026 • Cancelled by customer</span>
+          <div class="grid grid-cols-2 gap-sm pt-xs border-t border-border">
+            <a href="../c16-cancel-booking/CancelBooking.html" class="inline-flex items-center justify-center min-h-[44px] rounded-md bg-surface border border-border text-primary font-label text-label">Refund status</a>
+            <a href="../s8-help-support/HelpAndSupport.html" class="inline-flex items-center justify-center min-h-[44px] rounded-md bg-surface border border-border text-text font-label text-label">Get help</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Navigation (Bookings Active) -->
+    <nav aria-label="Customer navigation" class="sticky bottom-0 z-20 bg-surface border-t border-border min-h-[72px] px-sm py-xs grid grid-cols-4 items-center">
+      <a href="../c0-customer-home/CustomerHome.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Home</span>
+      </a>
+
+      <a href="MyBookings.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-primary">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill bg-primary-container text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-primary">Bookings</span>
+      </a>
+
+      <a href="../s8-help-support/HelpAndSupport.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">support_agent</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Help</span>
+      </a>
+
+      <a href="../c17-customer-profile/CustomerProfile.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function setBkTab(tab) {
+      ['upcoming', 'completed', 'cancelled'].forEach(t => {
+        const panel = document.getElementById('bk-panel-' + t);
+        panel.classList.toggle('hidden', t !== tab);
+        panel.classList.toggle('flex', t === tab);
+        const btn = document.getElementById('bk-tab-' + t);
+        btn.classList.toggle('bg-primary', t === tab);
+        btn.classList.toggle('text-on-primary', t === tab);
+        btn.classList.toggle('text-text-secondary', t !== tab);
+      });
+    }
+  </script>
+
+
+</body></html>

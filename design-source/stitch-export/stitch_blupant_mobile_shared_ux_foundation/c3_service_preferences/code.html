@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C3 — Service Preferences | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar + Step 3 of 6 -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-md flex flex-col gap-sm sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <div class="flex items-center gap-sm">
+          <a href="../c2a-hospital-appointment/HospitalAppointment.html" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="section" class="font-section text-section text-text">Your preferences</h1>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Step 3 of 6</span>
+      </div>
+      <div class="w-full h-1.5 rounded-pill bg-background overflow-hidden" role="progressbar" aria-valuenow="3" aria-valuemin="1" aria-valuemax="6">
+        <div class="w-3/6 h-full bg-primary rounded-pill"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-xl px-lg py-lg pb-xxl">
+      <!-- Disclaimer -->
+      <div class="flex items-start gap-sm p-md rounded-lg bg-primary-container border border-border">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <p data-design-text-token="caption" class="font-caption text-caption text-text text-pretty">
+          Preferences are considered during provider matching based on availability, but are not guaranteed.
+        </p>
+      </div>
+
+      <!-- Provider Gender Preference -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Provider gender preference</legend>
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="pref-radio flex items-center gap-sm min-h-[52px] px-md rounded-md bg-surface border border-border cursor-pointer">
+            <input type="radio" name="pref_gender" value="men" class="w-4 h-4 text-primary">
+            <span data-design-text-token="label" class="font-label text-label text-text">Men</span>
+          </label>
+          <label class="pref-radio flex items-center gap-sm min-h-[52px] px-md rounded-md bg-primary-container border-2 border-primary cursor-pointer">
+            <input type="radio" name="pref_gender" value="women" checked class="w-4 h-4 text-primary">
+            <span data-design-text-token="label" class="font-label text-label text-text">Women</span>
+          </label>
+          <label class="pref-radio flex items-center gap-sm min-h-[52px] px-md rounded-md bg-surface border border-border cursor-pointer">
+            <input type="radio" name="pref_gender" value="others" class="w-4 h-4 text-primary">
+            <span data-design-text-token="label" class="font-label text-label text-text">Others</span>
+          </label>
+          <label class="pref-radio flex items-center gap-sm min-h-[52px] px-md rounded-md bg-surface border border-border cursor-pointer">
+            <input type="radio" name="pref_gender" value="none" class="w-4 h-4 text-primary">
+            <span data-design-text-token="label" class="font-label text-label text-text">No preference</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Preferred Language -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Preferred spoken language</legend>
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" onclick="toggleChip(this)" aria-pressed="true" class="min-h-[48px] px-sm rounded-pill bg-primary-container border-2 border-primary font-label text-label text-primary">English</button>
+          <button type="button" onclick="toggleChip(this)" aria-pressed="true" class="min-h-[48px] px-sm rounded-pill bg-primary-container border-2 border-primary font-label text-label text-primary" style="font-family: &#39;Noto Sans Telugu&#39;, &#39;Inter&#39;, sans-serif;">తెలుగు</button>
+          <button type="button" onclick="toggleChip(this)" aria-pressed="false" class="min-h-[48px] px-sm rounded-pill bg-surface border border-border font-label text-label text-text" style="font-family: &#39;Noto Sans Devanagari&#39;, &#39;Inter&#39;, sans-serif;">हिंदी</button>
+        </div>
+      </fieldset>
+
+      <!-- Accessibility & Physical Assistance Needs -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Accessibility &amp; physical assistance needs</legend>
+        <div class="flex flex-wrap gap-sm">
+          <button type="button" onclick="toggleChip(this)" aria-pressed="true" class="min-h-[48px] px-md rounded-pill bg-primary-container border-2 border-primary font-caption text-caption text-primary">Wheelchair transfer help</button>
+          <button type="button" onclick="toggleChip(this)" aria-pressed="false" class="min-h-[48px] px-md rounded-pill bg-surface border border-border font-caption text-caption text-text">Hearing support</button>
+          <button type="button" onclick="toggleChip(this)" aria-pressed="false" class="min-h-[48px] px-md rounded-pill bg-surface border border-border font-caption text-caption text-text">Visual guidance</button>
+          <button type="button" onclick="toggleChip(this)" aria-pressed="false" class="min-h-[48px] px-md rounded-pill bg-surface border border-border font-caption text-caption text-text">Elderly mobility care</button>
+        </div>
+      </fieldset>
+
+      <!-- Additional Instructions -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Additional instructions (optional)</span>
+        <textarea rows="3" placeholder="Any comfort, communication, or entry instructions for the provider" class="w-full p-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus"></textarea>
+      </label>
+    </main>
+
+    <!-- Sticky Continue -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <a href="../c4-add-equipment/AddEquipment.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed transition-colors duration-quick ease-quick">
+        <span data-design-text-token="label">Continue</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function toggleChip(btn) {
+      const active = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!active));
+      if (active) {
+        btn.classList.remove('bg-primary-container', 'border-2', 'border-primary', 'text-primary');
+        btn.classList.add('bg-surface', 'border', 'border-border', 'text-text');
+      } else {
+        btn.classList.add('bg-primary-container', 'border-2', 'border-primary', 'text-primary');
+        btn.classList.remove('bg-surface', 'border', 'border-border', 'text-text');
+      }
+    }
+  </script>
+
+
+</body></html>

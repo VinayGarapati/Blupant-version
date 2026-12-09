@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P8 — Scheduled Jobs | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between min-h-[56px] sticky top-0 z-20">
+      <h1 data-design-text-token="heading" class="font-heading text-heading text-text">Scheduled jobs</h1>
+      <button type="button" onclick="toggleEmptyState()" class="min-h-[40px] px-sm rounded-md bg-background border border-border text-text-secondary font-caption text-caption hover:text-text">
+        Toggle empty
+      </button>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Date Selector Strip -->
+      <section aria-label="Select date" class="grid grid-cols-5 gap-xs">
+        <button type="button" class="min-h-[60px] rounded-md bg-primary text-on-primary flex flex-col items-center justify-center gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption">Today</span>
+          <span data-design-text-token="label" class="font-label text-label tabular-nums">12</span>
+        </button>
+        <button type="button" class="min-h-[60px] rounded-md bg-surface border border-border text-text flex flex-col items-center justify-center gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Sat</span>
+          <span data-design-text-token="label" class="font-label text-label tabular-nums">13</span>
+        </button>
+        <button type="button" class="min-h-[60px] rounded-md bg-surface border border-border text-text flex flex-col items-center justify-center gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Sun</span>
+          <span data-design-text-token="label" class="font-label text-label tabular-nums">14</span>
+        </button>
+        <button type="button" class="min-h-[60px] rounded-md bg-surface border border-border text-text flex flex-col items-center justify-center gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Mon</span>
+          <span data-design-text-token="label" class="font-label text-label tabular-nums">15</span>
+        </button>
+        <button type="button" class="min-h-[60px] rounded-md bg-surface border border-border text-text flex flex-col items-center justify-center gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Tue</span>
+          <span data-design-text-token="label" class="font-label text-label tabular-nums">16</span>
+        </button>
+      </section>
+
+      <!-- Schedule Conflict Banner -->
+      <section id="conflict-banner" class="hidden bg-warning-container border border-warning rounded-lg p-md flex items-start gap-sm" role="alert">
+        <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-warning">Schedule conflict</span>
+          <p data-design-text-token="caption" class="font-caption text-caption text-text">
+            This slot overlaps with your accepted 02:00 PM Hourly Assistance job (#BP-4935).
+          </p>
+        </div>
+      </section>
+
+      <!-- Jobs List -->
+      <div id="jobs-list" class="flex flex-col gap-lg">
+        <!-- Accepted Scheduled Job -->
+        <section class="flex flex-col gap-sm">
+          <h2 data-design-text-token="label" class="font-label text-label text-text-secondary">Accepted</h2>
+          <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Today • 02:00 PM – 04:00 PM (2 hrs)</span>
+                <h3 data-design-text-token="section" class="font-section text-section text-text">Hourly Assistance</h3>
+              </div>
+              <span class="px-sm py-xs rounded-pill bg-success-container text-success font-caption text-caption">Accepted</span>
+            </div>
+            <div class="flex items-center justify-between text-text-secondary">
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Banjara Hills, Road No. 12 • #BP-4935</span>
+              <span data-design-text-token="label" class="font-label text-label text-text tabular-nums">₹600</span>
+            </div>
+            <div class="grid grid-cols-2 gap-sm">
+              <a href="../p11-cancel-job/CancelJob.html" class="inline-flex items-center justify-center min-h-[48px] rounded-md bg-surface border border-border text-error font-label text-label hover:bg-error-container">
+                Cancel
+              </a>
+              <a href="../p4-navigate-to-location/NavigateToLocation.html" class="inline-flex items-center justify-center min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+                View job
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Available Scheduled Slots -->
+        <section class="flex flex-col gap-sm">
+          <h2 data-design-text-token="label" class="font-label text-label text-text-secondary">Available slots</h2>
+          <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Today • 03:00 PM – 04:30 PM (1.5 hrs)</span>
+                <h3 data-design-text-token="section" class="font-section text-section text-text">Hospital Appointment</h3>
+              </div>
+              <span class="px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption">Open</span>
+            </div>
+            <div class="flex items-center justify-between text-text-secondary">
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">KIMS Hospital, Secunderabad • 5.4 km</span>
+              <span data-design-text-token="label" class="font-label text-label text-text tabular-nums">₹450</span>
+            </div>
+            <button type="button" onclick="showConflict()" class="w-full inline-flex items-center justify-center min-h-[48px] rounded-md bg-primary-container text-primary font-label text-label hover:bg-primary hover:text-on-primary">
+              Accept slot
+            </button>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Tomorrow • 10:00 AM – 11:00 AM (1 hr)</span>
+                <h3 data-design-text-token="section" class="font-section text-section text-text">Medicines &amp; Reports</h3>
+              </div>
+              <span class="px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption">Open</span>
+            </div>
+            <div class="flex items-center justify-between text-text-secondary">
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Madhapur to Gachibowli • 4.2 km</span>
+              <span data-design-text-token="label" class="font-label text-label text-text tabular-nums">₹280</span>
+            </div>
+            <button type="button" onclick="this.textContent=&#39;Slot accepted&#39;; this.classList.remove(&#39;bg-primary-container&#39;,&#39;text-primary&#39;); this.classList.add(&#39;bg-success-container&#39;,&#39;text-success&#39;);" class="w-full inline-flex items-center justify-center min-h-[48px] rounded-md bg-primary-container text-primary font-label text-label">
+              Accept slot
+            </button>
+          </article>
+        </section>
+      </div>
+
+      <!-- Empty State -->
+      <section id="empty-state" class="hidden bg-surface border border-border rounded-lg p-xl flex flex-col items-center text-center gap-md">
+        <span class="w-14 h-14 rounded-pill bg-primary-container text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">event_available</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="section" class="font-section text-section text-text">No scheduled jobs</h2>
+          <p data-design-text-token="body" class="font-body text-body text-text-secondary">
+            You have no accepted or open scheduled slots for this date. Check back soon or stay online for instant requests.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Provider Bottom Navigation (Jobs Active) -->
+    <nav aria-label="Provider navigation" class="sticky bottom-0 z-20 bg-surface border-t border-border min-h-[72px] px-sm py-xs grid grid-cols-4 items-center">
+      <a href="../p2-provider-home/ProviderHome.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Home</span>
+      </a>
+      <a href="ScheduledJobs.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-primary">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill bg-primary-container text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">work</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-primary">Jobs</span>
+      </a>
+      <a href="../p9-earnings/Earnings.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Earnings</span>
+      </a>
+      <a href="../p10-provider-profile/ProviderProfile.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function showConflict() {
+      const banner = document.getElementById('conflict-banner');
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function toggleEmptyState() {
+      document.getElementById('jobs-list').classList.toggle('hidden');
+      document.getElementById('empty-state').classList.toggle('hidden');
+      document.getElementById('conflict-banner').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

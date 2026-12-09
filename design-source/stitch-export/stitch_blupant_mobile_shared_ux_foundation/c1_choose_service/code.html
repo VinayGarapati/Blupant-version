@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C1 — Choose Service | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar + Step 1 of 6 Progress -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-md flex flex-col gap-sm sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-icon -->
+          <a href="../c0-customer-home/CustomerHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back to Home" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-quick ease-quick">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="section" class="font-section text-section text-text">Choose a service</h1>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Step 1 of 6</span>
+      </div>
+
+      <!-- Progress Bar (1/6) -->
+      <div class="w-full h-1.5 rounded-pill bg-background overflow-hidden" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="6" aria-label="Booking progress: Step 1 of 6">
+        <div class="w-1/6 h-full bg-primary rounded-pill"></div>
+      </div>
+    </header>
+
+    <!-- Main Selectable Service List -->
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg">
+      <div class="flex items-center justify-between gap-sm">
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+          Select the type of healthcare assistance you would like to book.
+        </p>
+        <button type="button" id="clear-btn" onclick="clearSelection()" class="hidden shrink-0 font-label text-label text-primary hover:underline py-xs">
+          <span data-design-text-token="label">Clear</span>
+        </button>
+      </div>
+
+      <fieldset class="flex flex-col gap-md" aria-label="Available services">
+        <legend class="sr-only">Choose a service</legend>
+
+        <!-- 1. Hospital Appointment -->
+        <label id="srv-hospital" onclick="selectService(&#39;hospital&#39;)" class="srv-card flex items-start gap-md p-lg rounded-lg bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+          <input type="radio" name="service" value="hospital" class="sr-only">
+          <span class="w-12 h-12 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_hospital</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label" class="font-label text-label text-text">Hospital Appointment</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">Book OPD visits and get an assistant to help with check-in and navigation.</span>
+          </div>
+          <span class="srv-check w-6 h-6 rounded-pill border border-control-border flex items-center justify-center shrink-0 mt-xs text-transparent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </span>
+        </label>
+
+        <!-- 2. Forgotten Medicines & Reports -->
+        <label id="srv-medicines" onclick="selectService(&#39;medicines&#39;)" class="srv-card flex items-start gap-md p-lg rounded-lg bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+          <input type="radio" name="service" value="medicines" class="sr-only">
+          <span class="w-12 h-12 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inventory_2</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label" class="font-label text-label text-text">Forgotten Medicines &amp; Reports</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">Safe pickup and drop-off of customer-owned medicines or medical reports.</span>
+          </div>
+          <span class="srv-check w-6 h-6 rounded-pill border border-control-border flex items-center justify-center shrink-0 mt-xs text-transparent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </span>
+        </label>
+
+        <!-- 3. Nurse / Wound Dressing -->
+        <label id="srv-nurse" onclick="selectService(&#39;nurse&#39;)" class="srv-card flex items-start gap-md p-lg rounded-lg bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+          <input type="radio" name="service" value="nurse" class="sr-only">
+          <span class="w-12 h-12 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">medical_services</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label" class="font-label text-label text-text">Nurse / Wound Dressing</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">Qualified nursing support at home for wound dressing and routine care.</span>
+          </div>
+          <span class="srv-check w-6 h-6 rounded-pill border border-control-border flex items-center justify-center shrink-0 mt-xs text-transparent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </span>
+        </label>
+
+        <!-- 4. Physiotherapist -->
+        <label id="srv-physio" onclick="selectService(&#39;physio&#39;)" class="srv-card flex items-start gap-md p-lg rounded-lg bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+          <input type="radio" name="service" value="physio" class="sr-only">
+          <span class="w-12 h-12 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">physical_therapy</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label" class="font-label text-label text-text">Physiotherapist</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">Scheduled home physiotherapy sessions tailored to your mobility needs.</span>
+          </div>
+          <span class="srv-check w-6 h-6 rounded-pill border border-control-border flex items-center justify-center shrink-0 mt-xs text-transparent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </span>
+        </label>
+
+        <!-- 5. Hourly Assistance -->
+        <label id="srv-hourly" onclick="selectService(&#39;hourly&#39;)" class="srv-card flex items-start gap-md p-lg rounded-lg bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+          <input type="radio" name="service" value="hourly" class="sr-only">
+          <span class="w-12 h-12 rounded-md bg-warning-container text-warning flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">schedule</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label" class="font-label text-label text-text">Hourly Assistance</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">Dedicated care companion for 1 to 8 hours at home or during visits.</span>
+          </div>
+          <span class="srv-check w-6 h-6 rounded-pill border border-control-border flex items-center justify-center shrink-0 mt-xs text-transparent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </span>
+        </label>
+
+        <!-- 6. Wheelchair & Ambulance -->
+        <label id="srv-equipment" onclick="selectService(&#39;equipment&#39;)" class="srv-card flex items-start gap-md p-lg rounded-lg bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+          <input type="radio" name="service" value="equipment" class="sr-only">
+          <span class="w-12 h-12 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">accessible</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label" class="font-label text-label text-text">Wheelchair &amp; Ambulance</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">Request eligible mobility equipment or scheduled patient transport.</span>
+          </div>
+          <span class="srv-check w-6 h-6 rounded-pill border border-control-border flex items-center justify-center shrink-0 mt-xs text-transparent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </span>
+        </label>
+      </fieldset>
+    </main>
+
+    <!-- Sticky Bottom Continue CTA (no bottom nav during checkout flow) -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <!-- COMPONENT: button-primary-disabled -->
+      <button id="continue-btn" data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-disabled text-disabled-text font-label text-label cursor-not-allowed transition-colors duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2">
+        <span data-design-text-token="label">Continue</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    const services = ['hospital', 'medicines', 'nurse', 'physio', 'hourly', 'equipment'];
+
+    function selectService(key) {
+      services.forEach(s => {
+        const card = document.getElementById('srv-' + s);
+        const input = card.querySelector('input[type="radio"]');
+        const check = card.querySelector('.srv-check');
+        if (s === key) {
+          input.checked = true;
+          card.classList.remove('bg-surface', 'border', 'border-border');
+          card.classList.add('bg-primary-container', 'border-2', 'border-primary');
+          check.classList.remove('border-control-border', 'text-transparent');
+          check.classList.add('bg-primary', 'border-primary', 'text-on-primary');
+        } else {
+          input.checked = false;
+          card.classList.remove('bg-primary-container', 'border-2', 'border-primary');
+          card.classList.add('bg-surface', 'border', 'border-border');
+          check.classList.remove('bg-primary', 'border-primary', 'text-on-primary');
+          check.classList.add('border-control-border', 'text-transparent');
+        }
+      });
+
+      const btn = document.getElementById('continue-btn');
+      btn.disabled = false;
+      btn.classList.remove('bg-disabled', 'text-disabled-text', 'cursor-not-allowed');
+      btn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-pressed');
+      document.getElementById('clear-btn').classList.remove('hidden');
+    }
+
+    function clearSelection() {
+      services.forEach(s => {
+        const card = document.getElementById('srv-' + s);
+        const input = card.querySelector('input[type="radio"]');
+        const check = card.querySelector('.srv-check');
+        input.checked = false;
+        card.classList.remove('bg-primary-container', 'border-2', 'border-primary');
+        card.classList.add('bg-surface', 'border', 'border-border');
+        check.classList.remove('bg-primary', 'border-primary', 'text-on-primary');
+        check.classList.add('border-control-border', 'text-transparent');
+      });
+
+      const btn = document.getElementById('continue-btn');
+      btn.disabled = true;
+      btn.classList.add('bg-disabled', 'text-disabled-text', 'cursor-not-allowed');
+      btn.classList.remove('bg-primary', 'text-on-primary', 'hover:bg-primary-pressed');
+      document.getElementById('clear-btn').classList.add('hidden');
+    }
+
+    // Preselect if navigated from C0 service tile (?service=...)
+    const params = new URLSearchParams(window.location.search);
+    const preselected = params.get('service');
+    if (preselected && services.includes(preselected)) {
+      selectService(preselected);
+    }
+  </script>
+
+
+</body></html>

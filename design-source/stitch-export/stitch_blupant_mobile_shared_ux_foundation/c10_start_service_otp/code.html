@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C10 — Start Service OTP | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="pt-sm pb-md flex items-center justify-between min-h-[56px]">
+      <a href="../c9-live-tracking/LiveTracking.html" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <a href="../s8-help-support/HelpAndSupport.html" class="inline-flex items-center gap-xs min-h-[48px] px-sm font-label text-label text-primary hover:underline">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help_outline</span>
+        Help
+      </a>
+    </header>
+
+    <main class="flex-1 flex flex-col items-center justify-center text-center gap-xl">
+      <div class="w-16 h-16 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-border">
+        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">pin</span>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="heading" class="font-heading text-heading text-text">Start your service</h1>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Booking #BP-4920 • Karthik Reddy (Care Assistant)</span>
+      </div>
+
+      <!-- Large 4-Digit Service OTP Display -->
+      <section class="w-full bg-surface border border-border rounded-lg p-xl flex flex-col items-center gap-md">
+        <span data-design-text-token="label" class="font-label text-label text-text-secondary">4-digit service start code</span>
+        <div class="grid grid-cols-4 gap-sm w-full max-w-[260px]" aria-label="Service OTP: 4 8 2 9">
+          <div class="h-16 rounded-md bg-primary-container border-2 border-primary flex items-center justify-center font-display text-display text-primary tabular-nums">4</div>
+          <div class="h-16 rounded-md bg-primary-container border-2 border-primary flex items-center justify-center font-display text-display text-primary tabular-nums">8</div>
+          <div class="h-16 rounded-md bg-primary-container border-2 border-primary flex items-center justify-center font-display text-display text-primary tabular-nums">2</div>
+          <div class="h-16 rounded-md bg-primary-container border-2 border-primary flex items-center justify-center font-display text-display text-primary tabular-nums">9</div>
+        </div>
+        <p data-design-text-token="label" class="font-label text-label text-text text-pretty">
+          Share this code only with your assigned provider when they arrive.
+        </p>
+      </section>
+
+      <!-- Waiting / Verified Status -->
+      <div id="otp-wait" class="inline-flex items-center gap-sm px-lg py-sm rounded-pill bg-warning-container text-warning">
+        <span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-warning">Waiting for provider verification...</span>
+      </div>
+    </main>
+
+    <footer class="pt-xl pb-sm">
+      <a href="../c11-service-in-progress/ServiceInProgress.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">Continue to Service in progress</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

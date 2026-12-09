@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P6-A — Hospital Appointment Task | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Common Task Header -->
+    <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between min-h-[56px] sticky top-0 z-20">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="label" class="font-label text-label text-text">Hospital Appointment</h1>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-4920 • Started 09:38 AM</span>
+      </div>
+      <span class="px-sm py-xs rounded-pill bg-success-container text-success font-caption text-caption">In progress</span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Service Information -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-sm">
+        <span data-design-text-token="label" class="font-label text-label text-text">Apollo Hospitals, Jubilee Hills</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Department: General Medicine • Dr. Kavitha Rao</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Patient: Raghavendra Rao (Requested: 09:30 AM)</span>
+      </section>
+
+      <!-- Task Checklist -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text">Task checklist</h2>
+        <label class="flex items-center gap-md min-h-[48px] cursor-pointer">
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-control-border text-primary">
+          <span data-design-text-token="body" class="font-body text-body text-text">Confirm appointment details at OPD desk</span>
+        </label>
+        <label class="flex items-center gap-md min-h-[48px] cursor-pointer">
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-control-border text-primary">
+          <span data-design-text-token="body" class="font-body text-body text-text">Record confirmed slot (10:15 AM)</span>
+        </label>
+        <label class="flex items-center gap-md min-h-[48px] cursor-pointer">
+          <input type="checkbox" class="w-5 h-5 rounded-sm border-control-border text-primary">
+          <span data-design-text-token="body" class="font-body text-body text-text">Upload appointment receipt</span>
+        </label>
+      </section>
+
+      <!-- Confirmed Slot & Receipt Upload -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Confirmed appointment slot</span>
+          <input type="text" value="10:15 AM — Token #42" class="w-full min-h-[48px] px-md rounded-md bg-background text-text font-body text-body border border-control-border tabular-nums">
+        </label>
+        <button type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] rounded-md bg-primary-container text-primary font-label text-label">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          Upload appointment receipt
+        </button>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Service notes</span>
+          <textarea rows="2" placeholder="Add OPD check-in or waiting notes..." class="w-full p-md rounded-md bg-background text-text font-body text-body border border-control-border"></textarea>
+        </label>
+      </section>
+
+      <!-- Persistent Support Bar -->
+      <div class="grid grid-cols-3 gap-sm">
+        <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[48px] rounded-md bg-surface border border-border text-text font-caption text-caption">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          Chat
+        </button>
+        <button type="button" onclick="alert(&#39;Emergency Guidance: Call 112 for local emergency services.&#39;)" class="inline-flex items-center justify-center gap-xs min-h-[48px] rounded-md bg-error-container text-error font-caption text-caption">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sos</span>
+          SOS
+        </button>
+        <a href="../s8-help-support/HelpAndSupport.html" class="inline-flex items-center justify-center gap-xs min-h-[48px] rounded-md bg-surface border border-border text-primary font-caption text-caption">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">report_problem</span>
+          Problem
+        </a>
+      </div>
+    </main>
+
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <a href="../p7-complete-job/CompleteJob.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">Continue to completion</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C2-E — Hourly Assistance | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar + Step 2 of 6 -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-md flex flex-col gap-sm sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <div class="flex items-center gap-sm">
+          <a href="../c1-choose-service/ChooseService.html?service=hourly" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="section" class="font-section text-section text-text">Hourly Assistance</h1>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Step 2 of 6</span>
+      </div>
+      <div class="w-full h-1.5 rounded-pill bg-background overflow-hidden" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="6">
+        <div class="w-2/6 h-full bg-primary rounded-pill"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Assistance Duration 1 to 8 hours -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Assistance duration (1–8 hours) <span class="text-error" aria-hidden="true">*</span></legend>
+        <div class="grid grid-cols-4 gap-sm">
+          <button type="button" onclick="pickHour(this)" class="hr-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">1 hr</button>
+          <button type="button" onclick="pickHour(this)" class="hr-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">2 hr</button>
+          <button type="button" onclick="pickHour(this)" class="hr-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">3 hr</button>
+          <button type="button" onclick="pickHour(this)" class="hr-btn min-h-[48px] rounded-md bg-primary-container border-2 border-primary font-label text-label text-primary tabular-nums">4 hr</button>
+          <button type="button" onclick="pickHour(this)" class="hr-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">5 hr</button>
+          <button type="button" onclick="pickHour(this)" class="hr-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">6 hr</button>
+          <button type="button" onclick="pickHour(this)" class="hr-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">7 hr</button>
+          <button type="button" onclick="pickHour(this)" class="hr-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">8 hr</button>
+        </div>
+      </fieldset>
+
+      <!-- Scheduling Information -->
+      <div class="flex items-start gap-sm p-md rounded-lg bg-primary-container border border-border">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+        <p data-design-text-token="caption" class="font-caption text-caption text-text text-pretty">
+          Scheduled hourly jobs are matched with verified nearby assistants for your selected start slot.
+        </p>
+      </div>
+
+      <!-- Preferred Start Date & Time -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Preferred start date <span class="text-error" aria-hidden="true">*</span></span>
+        <input type="date" value="2026-12-12" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border tabular-nums">
+      </label>
+
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Preferred start time <span class="text-error" aria-hidden="true">*</span></legend>
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" class="min-h-[48px] px-sm rounded-md bg-primary-container border-2 border-primary font-caption text-caption text-primary font-semibold tabular-nums">09:00 AM</button>
+          <button type="button" class="min-h-[48px] px-sm rounded-md bg-surface border border-border font-caption text-caption text-text tabular-nums">12:00 PM</button>
+          <button type="button" class="min-h-[48px] px-sm rounded-md bg-surface border border-border font-caption text-caption text-text tabular-nums">03:00 PM</button>
+        </div>
+      </fieldset>
+
+      <!-- Service Address -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Service address <span class="text-error" aria-hidden="true">*</span></span>
+        <input type="text" value="Flat 402, Sri Sai Residency, Banjara Hills, Hyderabad" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+      </label>
+
+      <!-- Task Description -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Task description <span class="text-error" aria-hidden="true">*</span></span>
+        <textarea rows="4" placeholder="Describe how the assistant should help (e.g., accompany senior citizen for lab tests, meal prep support, mobility help)" class="w-full p-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">Accompany my father during morning check-up and assist with mobility at home.</textarea>
+      </label>
+    </main>
+
+    <!-- Sticky Continue -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <a href="../c3-service-preferences/ServicePreferences.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed transition-colors duration-quick ease-quick">
+        <span data-design-text-token="label">Continue</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function pickHour(btn) {
+      document.querySelectorAll('.hr-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'border-2', 'border-primary', 'text-primary');
+        b.classList.add('bg-surface', 'border', 'border-border', 'text-text');
+      });
+      btn.classList.remove('bg-surface', 'border', 'border-border', 'text-text');
+      btn.classList.add('bg-primary-container', 'border-2', 'border-primary', 'text-primary');
+    }
+  </script>
+
+
+</body></html>

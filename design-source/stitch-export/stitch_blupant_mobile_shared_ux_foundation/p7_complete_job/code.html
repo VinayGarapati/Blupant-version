@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P7 — Complete Job | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between min-h-[56px] sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../p6a-hospital-appointment-task/HospitalAppointmentTask.html" aria-label="Back to task" class="inline-flex items-center justify-center w-11 h-11 rounded-md text-text hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="label" class="font-label text-label text-text">Complete your service</h1>
+      </div>
+      <a href="../s8-help-support/HelpAndSupport.html" aria-label="Help and support" class="inline-flex items-center justify-center w-11 h-11 rounded-md text-primary hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">help_outline</span>
+      </a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- State Preview Selector (Interactive Prototype Helper) -->
+      <section aria-label="Completion state preview" class="bg-surface border border-border rounded-lg p-md flex flex-col gap-sm">
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Completion state preview</span>
+        <div class="grid grid-cols-2 gap-xs">
+          <button type="button" onclick="setCompletionState(&#39;submit&#39;)" id="btn-submit" class="min-h-[40px] px-sm rounded-md bg-primary-container text-primary font-caption text-caption border border-primary">Ready to submit</button>
+          <button type="button" onclick="setCompletionState(&#39;awaiting&#39;)" id="btn-awaiting" class="min-h-[40px] px-sm rounded-md bg-background text-text-secondary font-caption text-caption border border-border">Awaiting confirmation</button>
+          <button type="button" onclick="setCompletionState(&#39;completed&#39;)" id="btn-completed" class="min-h-[40px] px-sm rounded-md bg-background text-text-secondary font-caption text-caption border border-border">Service completed</button>
+          <button type="button" onclick="setCompletionState(&#39;disputed&#39;)" id="btn-disputed" class="min-h-[40px] px-sm rounded-md bg-background text-text-secondary font-caption text-caption border border-border">Completion disputed</button>
+        </div>
+      </section>
+
+      <!-- State 1: Ready to submit -->
+      <div id="state-submit" class="flex flex-col gap-lg">
+        <!-- Service Summary -->
+        <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Booking #BP-4920</span>
+              <h2 data-design-text-token="section" class="font-section text-section text-text">Hospital Appointment</h2>
+            </div>
+            <span class="px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption">Finishing</span>
+          </div>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Apollo Hospitals, Jubilee Hills • Patient: Raghavendra Rao</span>
+          <div class="pt-sm border-t border-border flex items-center justify-between">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Estimated earnings</span>
+            <span data-design-text-token="section" class="font-section text-section text-text tabular-nums">₹450</span>
+          </div>
+        </section>
+
+        <!-- Final Notes & Photo Proof -->
+        <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label" class="font-label text-label text-text">Final service notes</span>
+            <textarea rows="3" placeholder="Summarize service completion, handoff, or appointment token details..." class="w-full p-md rounded-md bg-background text-text font-body text-body border border-control-border">OPD registration completed for Dr. Kavitha Rao. Token #42 handed over to family member.</textarea>
+          </label>
+
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label" class="font-label text-label text-text">Photo proof</span>
+            <div class="bg-background border border-border rounded-md p-md flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="w-10 h-10 rounded-md bg-success-container text-success flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">image</span>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label" class="font-label text-label text-text">OPD_Receipt_4920.jpg</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-success">Uploaded • Verified</span>
+                </div>
+              </div>
+              <button type="button" class="min-h-[40px] px-sm rounded-md bg-surface border border-border text-primary font-caption text-caption">Replace</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- State 2: Awaiting customer confirmation -->
+      <section id="state-awaiting" class="hidden bg-surface border border-border rounded-lg p-xl flex flex-col items-center text-center gap-md">
+        <span class="w-16 h-16 rounded-pill bg-warning-container text-warning flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">hourglass_top</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="heading" class="font-heading text-heading text-text">Awaiting confirmation</h2>
+          <p data-design-text-token="body" class="font-body text-body text-text-secondary">
+            Your completion proof for #BP-4920 has been sent to the customer. Earnings will be updated once confirmed.
+          </p>
+        </div>
+        <div class="w-full bg-background border border-border rounded-md p-md flex items-center justify-between">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Pending earnings</span>
+          <span data-design-text-token="label" class="font-label text-label text-text tabular-nums">₹450</span>
+        </div>
+      </section>
+
+      <!-- State 3: Service completed -->
+      <section id="state-completed" class="hidden bg-surface border border-success rounded-lg p-xl flex flex-col items-center text-center gap-md">
+        <span class="w-16 h-16 rounded-pill bg-success-container text-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="heading" class="font-heading text-heading text-text">Service completed</h2>
+          <p data-design-text-token="body" class="font-body text-body text-text-secondary">
+            Customer confirmed completion for #BP-4920. Thank you for delivering dependable care.
+          </p>
+        </div>
+        <div class="w-full bg-success-container border border-success rounded-md p-md flex items-center justify-between">
+          <span data-design-text-token="label" class="font-label text-label text-success">Earnings recorded</span>
+          <span data-design-text-token="section" class="font-section text-section text-success tabular-nums">₹450</span>
+        </div>
+        <a href="../p9-earnings/Earnings.html" class="w-full inline-flex items-center justify-center min-h-[48px] rounded-md bg-surface border border-border text-primary font-label text-label hover:bg-primary-container">
+          View in earnings
+        </a>
+      </section>
+
+      <!-- State 4: Completion disputed -->
+      <section id="state-disputed" class="hidden bg-surface border border-error rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-start gap-md">
+          <span class="w-12 h-12 rounded-md bg-error-container text-error flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">gavel</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="section" class="font-section text-section text-text">Completion disputed</h2>
+            <p data-design-text-token="body" class="font-body text-body text-text-secondary">
+              The customer raised a question about this service (#BP-4920). Our support team is reviewing your notes and photo proof.
+            </p>
+          </div>
+        </div>
+        <div class="bg-warning-container border border-warning rounded-md p-md flex items-center justify-between">
+          <span data-design-text-token="label" class="font-label text-label text-warning">Earnings status: Held</span>
+          <span data-design-text-token="label" class="font-label text-label text-warning tabular-nums">₹450</span>
+        </div>
+        <a href="../s8-help-support/HelpAndSupport.html" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] rounded-md bg-error text-on-primary font-label text-label">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+          Contact support
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom CTA -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <button id="footer-cta-submit" type="button" onclick="setCompletionState(&#39;awaiting&#39;)" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">Mark complete</span>
+      </button>
+      <a id="footer-cta-home" href="../p2-provider-home/ProviderHome.html" class="hidden w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">Back to home</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setCompletionState(state) {
+      const states = ['submit', 'awaiting', 'completed', 'disputed'];
+      states.forEach((s) => {
+        document.getElementById('state-' + s).classList.toggle('hidden', s !== state);
+        const btn = document.getElementById('btn-' + s);
+        if (s === state) {
+          btn.classList.add('bg-primary-container', 'text-primary', 'border-primary');
+          btn.classList.remove('bg-background', 'text-text-secondary', 'border-border');
+        } else {
+          btn.classList.remove('bg-primary-container', 'text-primary', 'border-primary');
+          btn.classList.add('bg-background', 'text-text-secondary', 'border-border');
+        }
+      });
+
+      const isSubmit = state === 'submit';
+      document.getElementById('footer-cta-submit').classList.toggle('hidden', !isSubmit);
+      document.getElementById('footer-cta-home').classList.toggle('hidden', isSubmit);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C2-B — Forgotten Medicines &amp; Reports | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar + Step 2 of 6 -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-md flex flex-col gap-sm sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <div class="flex items-center gap-sm">
+          <a href="../c1-choose-service/ChooseService.html?service=medicines" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="section" class="font-section text-section text-text">Medicines &amp; Reports</h1>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Step 2 of 6</span>
+      </div>
+      <div class="w-full h-1.5 rounded-pill bg-background overflow-hidden" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="6">
+        <div class="w-2/6 h-full bg-primary rounded-pill"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Saved Addresses Quick Select -->
+      <section class="flex flex-col gap-sm">
+        <span data-design-text-token="label" class="font-label text-label text-text">Saved addresses</span>
+        <div class="flex gap-sm overflow-x-auto pb-xs">
+          <button type="button" class="shrink-0 inline-flex items-center gap-xs min-h-[44px] px-md rounded-pill bg-primary-container border border-primary text-primary font-caption text-caption font-semibold">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">home</span>
+            Home (Banjara Hills)
+          </button>
+          <button type="button" class="shrink-0 inline-flex items-center gap-xs min-h-[44px] px-md rounded-pill bg-surface border border-border text-text font-caption text-caption">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_hospital</span>
+            Apollo Jubilee Hills
+          </button>
+        </div>
+      </section>
+
+      <!-- Pickup & Drop-off Locations -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text flex items-center gap-xs">
+            <span class="w-2.5 h-2.5 rounded-pill bg-secondary inline-block" aria-hidden="true"></span>
+            Pickup address <span class="text-error" aria-hidden="true">*</span>
+          </span>
+          <input type="text" value="Flat 402, Sri Sai Residency, Road No 12, Banjara Hills, Hyderabad" class="w-full min-h-[52px] px-md rounded-md bg-background text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text flex items-center gap-xs">
+            <span class="w-2.5 h-2.5 rounded-pill bg-primary inline-block" aria-hidden="true"></span>
+            Drop-off address <span class="text-error" aria-hidden="true">*</span>
+          </span>
+          <input type="text" value="OPD Block B, Apollo Hospitals, Jubilee Hills, Hyderabad" class="w-full min-h-[52px] px-md rounded-md bg-background text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+        </label>
+      </section>
+
+      <!-- Item Description -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Item description <span class="text-error" aria-hidden="true">*</span></span>
+        <textarea rows="3" placeholder="e.g., Blue diagnostic folder with MRI reports and personal blood pressure tablets" class="w-full p-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">Diagnostic folder with blood test reports and patient&#39;s daily medicine pouch</textarea>
+      </label>
+
+      <!-- Optional Item Photo Upload -->
+      <section class="flex flex-col gap-sm">
+        <span data-design-text-token="label" class="font-label text-label text-text">Item photograph (optional)</span>
+        <div class="bg-surface border border-border rounded-lg p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-12 h-12 rounded-md bg-success-container text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">image</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">reports_pouch.jpg</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-success">Uploaded • 1.2 MB</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Remove photo" class="w-10 h-10 rounded-md text-text-secondary hover:bg-background flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Additional Delivery Instructions -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Delivery instructions (optional)</span>
+        <input type="text" placeholder="e.g., Collect from security desk or call upon arrival" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+      </label>
+
+      <!-- Mandatory Declaration -->
+      <div class="bg-warning-container border border-border rounded-lg p-md flex flex-col gap-sm">
+        <label class="flex items-start gap-md min-h-[48px] cursor-pointer">
+          <input id="item-decl" type="checkbox" checked class="mt-0.5 w-5 h-5 rounded-sm border-control-border text-primary focus:ring-focus">
+          <span data-design-text-token="label" class="font-label text-label text-text text-pretty">
+            Customer-owned items only; no prescription medicine purchase. <span class="text-error" aria-hidden="true">*</span>
+          </span>
+        </label>
+      </div>
+    </main>
+
+    <!-- Sticky Continue -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <a href="../c3-service-preferences/ServicePreferences.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed transition-colors duration-quick ease-quick">
+        <span data-design-text-token="label">Continue</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

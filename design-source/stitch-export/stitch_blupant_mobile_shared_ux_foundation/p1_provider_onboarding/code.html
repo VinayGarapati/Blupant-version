@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P1 — Provider Onboarding | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar + Multi-step Progress -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-md flex flex-col gap-sm sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <div class="flex items-center gap-sm">
+          <a href="../s3-login/Login.html" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="section" class="font-section text-section text-text">Join Blupant as a provider</h1>
+        </div>
+        <span id="onb-step-label" data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Step 1 of 5</span>
+      </div>
+      <div class="w-full h-1.5 rounded-pill bg-background overflow-hidden">
+        <div id="onb-progress" class="w-1/5 h-full bg-primary rounded-pill"></div>
+      </div>
+
+      <!-- 5-Step Switcher for Prototype Inspection -->
+      <div class="grid grid-cols-5 gap-xs pt-xs" role="tablist" aria-label="Onboarding steps">
+        <button type="button" onclick="setOnbStep(1)" class="onb-tab min-h-[36px] rounded-md bg-primary text-on-primary font-caption text-caption">1. Info</button>
+        <button type="button" onclick="setOnbStep(2)" class="onb-tab min-h-[36px] rounded-md bg-background text-text-secondary font-caption text-caption">2. KYC</button>
+        <button type="button" onclick="setOnbStep(3)" class="onb-tab min-h-[36px] rounded-md bg-background text-text-secondary font-caption text-caption">3. Prof</button>
+        <button type="button" onclick="setOnbStep(4)" class="onb-tab min-h-[36px] rounded-md bg-background text-text-secondary font-caption text-caption">4. Bank</button>
+        <button type="button" onclick="setOnbStep(5)" class="onb-tab min-h-[36px] rounded-md bg-background text-text-secondary font-caption text-caption">5. Review</button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <div class="flex items-start gap-sm p-md rounded-lg bg-primary-container border border-border">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+        <p data-design-text-token="caption" class="font-caption text-caption text-text text-pretty">
+          Providers must complete verification before accepting jobs. Your subtype is assigned after review.
+        </p>
+      </div>
+
+      <!-- STEP 1: Personal Details -->
+      <section id="onb-step-1" class="flex flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text">Personal details</h2>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Full name <span class="text-error">*</span></span>
+          <input type="text" value="Karthik Reddy" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Registered mobile number</span>
+          <input type="tel" value="+91 98480 •••21" disabled class="w-full min-h-[52px] px-md rounded-md bg-disabled text-disabled-text font-body text-body border border-border tabular-nums">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Residential address <span class="text-error">*</span></span>
+          <input type="text" value="H.No 8-2-293, Madhapur, Hyderabad" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border">
+        </label>
+        <div class="bg-surface border border-border rounded-lg p-md flex items-center justify-between">
+          <div class="flex items-center gap-md">
+            <span class="w-12 h-12 rounded-pill bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">face</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Profile selfie</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-success">Uploaded • Clear lighting</span>
+            </div>
+          </div>
+          <button type="button" class="font-label text-label text-primary">Retake</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Identity Verification -->
+      <section id="onb-step-2" class="hidden flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text">Identity &amp; background verification</h2>
+        <div class="bg-surface border border-border rounded-lg p-md flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label" class="font-label text-label text-text">Aadhaar card (masked)</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-success tabular-nums">•••• •••• 4812 • Uploaded</span>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="bg-surface border border-border rounded-lg p-md flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label" class="font-label text-label text-text">PAN card (masked)</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-success">•••••9123F • Uploaded</span>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="bg-surface border border-border rounded-lg p-md flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label" class="font-label text-label text-text">Police verification certificate</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-warning">Pending upload</span>
+          </div>
+          <button type="button" class="min-h-[40px] px-md rounded-md bg-primary-container text-primary font-label text-label">Upload</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Professional Documents -->
+      <section id="onb-step-3" class="hidden flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text">Professional documents (Nurse / Physio)</h2>
+        <div class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-sm">
+          <span data-design-text-token="label" class="font-label text-label text-text">Application subtype: Healthcare Assistant</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">
+            Identity &amp; police verification suffice for Assistants. Nursing / Physiotherapy registration certificates are requested only for Nurse or Physio subtypes.
+          </span>
+        </div>
+      </section>
+
+      <!-- STEP 4: Bank & Payout Details -->
+      <section id="onb-step-4" class="hidden flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text">Bank &amp; payout details</h2>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Account holder name <span class="text-error">*</span></span>
+          <input type="text" value="Karthik Reddy" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Account number <span class="text-error">*</span></span>
+          <input type="text" value="••••••••4521" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border tabular-nums">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">IFSC code <span class="text-error">*</span></span>
+          <input type="text" value="HDFC0001234" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border uppercase tabular-nums">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Verified UPI ID (optional)</span>
+          <input type="text" value="karthik.r@okhdfcbank" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border">
+        </label>
+      </section>
+
+      <!-- STEP 5: Review & Submit -->
+      <section id="onb-step-5" class="hidden flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text">Review &amp; submit</h2>
+        <div class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-sm divide-y divide-border">
+          <div class="flex justify-between pb-sm">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Applicant</span>
+            <span data-design-text-token="label" class="font-label text-label text-text">Karthik Reddy</span>
+          </div>
+          <div class="flex justify-between py-sm">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Documents</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-success">Aadhaar, PAN, Selfie ready</span>
+          </div>
+          <div class="flex justify-between pt-sm">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Payout bank</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text tabular-nums">HDFC ••••4521</span>
+          </div>
+        </div>
+        <label class="flex items-start gap-md min-h-[48px] cursor-pointer">
+          <input type="checkbox" checked class="mt-0.5 w-5 h-5 rounded-sm border-control-border text-primary">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">
+            I declare that all submitted details and documents are accurate and belong to me.
+          </span>
+        </label>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md flex gap-sm">
+      <button type="button" onclick="nextOnbStep()" id="onb-next-btn" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">Save &amp; continue</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    let curStep = 1;
+    function setOnbStep(s) {
+      curStep = s;
+      document.getElementById('onb-step-label').textContent = 'Step ' + s + ' of 5';
+      document.getElementById('onb-progress').style.width = (s * 20) + '%';
+      for (let i = 1; i <= 5; i++) {
+        const sec = document.getElementById('onb-step-' + i);
+        sec.classList.toggle('hidden', i !== s);
+        sec.classList.toggle('flex', i === s);
+      }
+      document.querySelectorAll('.onb-tab').forEach((t, idx) => {
+        const active = (idx + 1) === s;
+        t.classList.toggle('bg-primary', active);
+        t.classList.toggle('text-on-primary', active);
+        t.classList.toggle('bg-background', !active);
+        t.classList.toggle('text-text-secondary', !active);
+      });
+      document.getElementById('onb-next-btn').querySelector('span').textContent = s === 5 ? 'Submit for review' : 'Save & continue';
+    }
+    function nextOnbStep() {
+      if (curStep < 5) {
+        setOnbStep(curStep + 1);
+      } else {
+        window.location.href = '../s6-partner-application-status/PartnerApplicationStatus.html';
+      }
+    }
+  </script>
+
+
+</body></html>

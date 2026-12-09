@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C16 — Cancel Booking | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between min-h-[56px] sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../c15-my-bookings/MyBookings.html" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="section" class="font-section text-section text-text">Cancel booking</h1>
+      </div>
+      <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-4920</span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Booking Summary -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Hospital Appointment</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">12 Dec 2026 • 09:30 AM • Paid ₹1,593</span>
+      </section>
+
+      <!-- Cancellation Reason -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Reason for cancellation <span class="text-error" aria-hidden="true">*</span></legend>
+        <label class="flex items-center gap-md min-h-[52px] px-md rounded-md bg-primary-container border-2 border-primary cursor-pointer">
+          <input type="radio" name="cancel_reason" value="reschedule" checked class="w-4 h-4 text-primary">
+          <span data-design-text-token="body" class="font-body text-body text-text">Doctor appointment rescheduled</span>
+        </label>
+        <label class="flex items-center gap-md min-h-[52px] px-md rounded-md bg-surface border border-border cursor-pointer">
+          <input type="radio" name="cancel_reason" value="no_longer_needed" class="w-4 h-4 text-primary">
+          <span data-design-text-token="body" class="font-body text-body text-text">Assistance no longer needed</span>
+        </label>
+        <label class="flex items-center gap-md min-h-[52px] px-md rounded-md bg-surface border border-border cursor-pointer">
+          <input type="radio" name="cancel_reason" value="other" class="w-4 h-4 text-primary">
+          <span data-design-text-token="body" class="font-body text-body text-text">Other reason</span>
+        </label>
+      </fieldset>
+
+      <!-- Backend-Confirmed Refund Summary -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text">Refund summary</h2>
+        <div class="flex flex-col gap-sm">
+          <div class="flex justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Original amount paid</span>
+            <span data-design-text-token="body" class="font-body text-body text-text tabular-nums">₹1,593</span>
+          </div>
+          <div class="flex justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Confirmed cancellation fee</span>
+            <span data-design-text-token="body" class="font-body text-body text-text tabular-nums">₹0</span>
+          </div>
+          <div class="flex justify-between pt-sm border-t border-border">
+            <span data-design-text-token="label" class="font-label text-label text-text">Refund amount</span>
+            <span data-design-text-token="label" class="font-label text-label text-success tabular-nums">₹1,593</span>
+          </div>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">
+          Refunds are processed to your original payment method (UPI ••••4321).
+        </span>
+      </section>
+    </main>
+
+    <!-- Bottom Actions -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md flex flex-col gap-sm">
+      <button type="button" onclick="document.getElementById(&#39;cancel-dialog&#39;).showModal()" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-error text-on-primary font-label text-label">
+        <span data-design-text-token="label">Confirm cancellation</span>
+      </button>
+      <a href="../c15-my-bookings/MyBookings.html" class="w-full inline-flex items-center justify-center min-h-[48px] px-lg rounded-md bg-surface text-primary border border-primary font-label text-label">
+        <span data-design-text-token="label">Go back</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- Final Confirmation Dialog -->
+  <dialog id="cancel-dialog" role="alertdialog" class="w-[calc(100%-32px)] max-w-[358px] rounded-lg bg-surface border border-border p-xl m-auto">
+    <div class="flex flex-col gap-lg">
+      <h2 data-design-text-token="section" class="font-section text-section text-text">Cancel this booking?</h2>
+      <p data-design-text-token="body" class="font-body text-body text-text-secondary">
+        Your booking #BP-4920 will be cancelled and a refund of ₹1,593 will be initiated to your original payment method.
+      </p>
+      <div class="flex flex-col gap-sm">
+        <a href="../c15-my-bookings/MyBookings.html" class="w-full inline-flex items-center justify-center min-h-[52px] rounded-md bg-error text-on-primary font-label text-label">Yes, cancel booking</a>
+        <button type="button" onclick="document.getElementById(&#39;cancel-dialog&#39;).close()" class="w-full min-h-[48px] rounded-md bg-surface border border-primary text-primary font-label text-label">Keep booking</button>
+      </div>
+    </div>
+  </dialog>
+
+
+</body></html>

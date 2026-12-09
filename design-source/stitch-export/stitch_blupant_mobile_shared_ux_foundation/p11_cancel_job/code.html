@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P11 — Cancel Job | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between min-h-[56px] sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../p4-navigate-to-location/NavigateToLocation.html" aria-label="Back to job" class="inline-flex items-center justify-center w-11 h-11 rounded-md text-text hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="label" class="font-label text-label text-text">Cancel this job?</h1>
+      </div>
+      <a href="../s8-help-support/HelpAndSupport.html" aria-label="Help and support" class="inline-flex items-center justify-center w-11 h-11 rounded-md text-primary hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">help_outline</span>
+      </a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Form View -->
+      <div id="cancel-form-view" class="flex flex-col gap-lg">
+        <!-- Job Summary -->
+        <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Booking #BP-4920</span>
+          <h2 data-design-text-token="section" class="font-section text-section text-text">Hospital Appointment</h2>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Today, 09:30 AM • Apollo Hospitals, Jubilee Hills</span>
+        </section>
+
+        <!-- Cancellation Notice -->
+        <section class="bg-warning-container border border-warning rounded-lg p-md flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p data-design-text-token="caption" class="font-caption text-caption text-text">
+            Please cancel only if you cannot safely reach or complete this service. The customer will be notified and reassigned promptly.
+          </p>
+        </section>
+
+        <!-- Cancellation Reasons -->
+        <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-sm">
+          <h2 data-design-text-token="label" class="font-label text-label text-text">Select a reason</h2>
+
+          <label class="flex items-center gap-md min-h-[48px] cursor-pointer">
+            <input type="radio" name="cancel-reason" value="vehicle" onchange="toggleOtherField()" class="w-5 h-5 border-control-border text-primary">
+            <span data-design-text-token="body" class="font-body text-body text-text">Vehicle or transport issue</span>
+          </label>
+          <label class="flex items-center gap-md min-h-[48px] cursor-pointer">
+            <input type="radio" name="cancel-reason" value="emergency" onchange="toggleOtherField()" class="w-5 h-5 border-control-border text-primary">
+            <span data-design-text-token="body" class="font-body text-body text-text">Personal or family emergency</span>
+          </label>
+          <label class="flex items-center gap-md min-h-[48px] cursor-pointer">
+            <input type="radio" name="cancel-reason" value="unreachable" onchange="toggleOtherField()" class="w-5 h-5 border-control-border text-primary">
+            <span data-design-text-token="body" class="font-body text-body text-text">Customer unreachable at location</span>
+          </label>
+          <label class="flex items-center gap-md min-h-[48px] cursor-pointer">
+            <input type="radio" name="cancel-reason" value="safety" onchange="toggleOtherField()" class="w-5 h-5 border-control-border text-primary">
+            <span data-design-text-token="body" class="font-body text-body text-text">Safety or access concern</span>
+          </label>
+          <label class="flex items-center gap-md min-h-[48px] cursor-pointer">
+            <input type="radio" name="cancel-reason" value="other" id="radio-other" onchange="toggleOtherField()" class="w-5 h-5 border-control-border text-primary">
+            <span data-design-text-token="body" class="font-body text-body text-text">Other</span>
+          </label>
+
+          <div id="other-field" class="hidden pt-sm">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label" class="font-label text-label text-text">Please explain</span>
+              <textarea rows="3" placeholder="Share brief details for our operations team..." class="w-full p-md rounded-md bg-background text-text font-body text-body border border-control-border"></textarea>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Post-Cancellation Confirmation View -->
+      <section id="cancel-confirmed-view" class="hidden bg-surface border border-border rounded-lg p-xl flex flex-col items-center text-center gap-md">
+        <span class="w-16 h-16 rounded-pill bg-error-container text-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">cancel</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="heading" class="font-heading text-heading text-text">Job cancelled</h2>
+          <p data-design-text-token="body" class="font-body text-body text-text-secondary">
+            Booking #BP-4920 has been released for reassignment. Contact support if you need help updating your availability.
+          </p>
+        </div>
+        <div class="w-full flex flex-col gap-sm pt-sm">
+          <a href="../p2-provider-home/ProviderHome.html" class="w-full inline-flex items-center justify-center min-h-[52px] rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+            Back to home
+          </a>
+          <a href="../s8-help-support/HelpAndSupport.html" class="w-full inline-flex items-center justify-center min-h-[48px] rounded-md bg-surface border border-border text-primary font-label text-label">
+            Contact support
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Actions -->
+    <footer id="cancel-footer" class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md flex flex-col gap-sm">
+      <button type="button" onclick="document.getElementById(&#39;confirm-cancel-dialog&#39;).showModal()" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-error text-on-primary font-label text-label">
+        <span data-design-text-token="label">Confirm cancellation</span>
+      </button>
+      <a href="../p4-navigate-to-location/NavigateToLocation.html" class="w-full inline-flex items-center justify-center min-h-[48px] px-lg rounded-md bg-surface border border-border text-text font-label text-label">
+        Keep job
+      </a>
+    </footer>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-cancel-dialog" class="rounded-lg bg-surface border border-border p-lg max-w-[340px] w-full">
+    <div class="flex flex-col gap-md">
+      <h2 data-design-text-token="section" class="font-section text-section text-text">Confirm job cancellation?</h2>
+      <p data-design-text-token="body" class="font-body text-body text-text-secondary">
+        This will immediately release booking #BP-4920 so another partner can assist the patient.
+      </p>
+      <div class="grid grid-cols-2 gap-sm">
+        <button type="button" onclick="document.getElementById(&#39;confirm-cancel-dialog&#39;).close()" class="min-h-[48px] rounded-md bg-surface border border-border text-text font-label text-label">Keep job</button>
+        <button type="button" onclick="confirmCancellation()" class="min-h-[48px] rounded-md bg-error text-on-primary font-label text-label">Yes, cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    function toggleOtherField() {
+      const otherSelected = document.getElementById('radio-other').checked;
+      document.getElementById('other-field').classList.toggle('hidden', !otherSelected);
+    }
+    function confirmCancellation() {
+      document.getElementById('confirm-cancel-dialog').close();
+      document.getElementById('cancel-form-view').classList.add('hidden');
+      document.getElementById('cancel-footer').classList.add('hidden');
+      document.getElementById('cancel-confirmed-view').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

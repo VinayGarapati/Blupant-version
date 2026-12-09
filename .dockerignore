@@ -1,0 +1,13 @@
+node_modules
+dist
+build
+.git
+.env
+coverage
+playwright-report
+test-results
+design-source
+docs
+tests
+*.log
+

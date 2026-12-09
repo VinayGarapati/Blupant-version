@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S6 — Partner Application Status | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="pt-sm pb-md flex items-center justify-between min-h-[56px]">
+      <div class="flex items-center gap-sm">
+        <a href="../s3-login/Login.html" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="section" class="font-section text-section text-text">Application status</h1>
+      </div>
+      <a href="../s8-help-support/HelpAndSupport.html" aria-label="Help and support" class="inline-flex items-center justify-center w-12 h-12 rounded-md text-primary hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">help_outline</span>
+      </a>
+    </header>
+
+    <!-- Variant Switcher for Prototype Review -->
+    <div class="pb-lg">
+      <div class="grid grid-cols-4 gap-xs p-xs rounded-lg bg-surface border border-border" role="tablist" aria-label="Application status variants">
+        <button type="button" role="tab" id="tab-review" onclick="setAppStatus(&#39;review&#39;)" class="min-h-[40px] px-xs rounded-md bg-primary text-on-primary font-caption text-caption font-semibold transition-colors duration-quick ease-quick">Review</button>
+        <button type="button" role="tab" id="tab-more_info" onclick="setAppStatus(&#39;more_info&#39;)" class="min-h-[40px] px-xs rounded-md text-text-secondary font-caption text-caption font-semibold hover:text-text transition-colors duration-quick ease-quick">More info</button>
+        <button type="button" role="tab" id="tab-approved" onclick="setAppStatus(&#39;approved&#39;)" class="min-h-[40px] px-xs rounded-md text-text-secondary font-caption text-caption font-semibold hover:text-text transition-colors duration-quick ease-quick">Approved</button>
+        <button type="button" role="tab" id="tab-rejected" onclick="setAppStatus(&#39;rejected&#39;)" class="min-h-[40px] px-xs rounded-md text-text-secondary font-caption text-caption font-semibold hover:text-text transition-colors duration-quick ease-quick">Rejected</button>
+      </div>
+    </div>
+
+    <main class="flex-1 flex flex-col gap-lg">
+      <!-- Current Application Status Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article id="status-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Ref: BP-PART-2026-0418</span>
+            <h2 id="status-title" data-design-text-token="section" class="font-section text-section text-text">Under review</h2>
+          </div>
+          <!-- Status Chip -->
+          <span id="status-chip" class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-warning-container text-warning font-label text-label shrink-0">
+            <span id="status-chip-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+            <span id="status-chip-label" data-design-text-token="label">Under review</span>
+          </span>
+        </div>
+
+        <p id="status-desc" data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+          Our team is verifying your identity and onboarding documents. Operational features remain locked until approval is complete.
+        </p>
+
+        <!-- Authorized Document Correction Action (shown only for More info needed) -->
+        <div id="correction-box" class="hidden flex-col gap-sm pt-xs border-t border-border">
+          <div class="flex items-start gap-sm text-warning">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label" class="font-label text-label text-text">Action required: Re-upload a clearer copy of your Address Proof.</span>
+          </div>
+          <button type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+            <span data-design-text-token="label">Re-upload document</span>
+          </button>
+        </div>
+
+        <!-- Approved Action (shown only for Approved) -->
+        <div id="approved-box" class="hidden flex-col gap-sm pt-xs border-t border-border">
+          <div class="flex items-center gap-sm text-success">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+            <span data-design-text-token="label" class="font-label text-label text-success">Your Provider account is now active.</span>
+          </div>
+          <a href="../p2-provider-home/ProviderHome.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+            <span data-design-text-token="label">Continue to provider home</span>
+          </a>
+          <a href="../v2-vendor-inventory/VendorInventory.html" class="w-full inline-flex items-center justify-center min-h-[48px] px-lg rounded-md bg-surface border border-border text-primary font-label text-label hover:bg-primary-container">
+            <span data-design-text-token="label">Continue to vendor inventory</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- KYC Verification Progress Timeline -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <h3 data-design-text-token="label" class="font-label text-label text-text">KYC verification progress</h3>
+        <ol class="flex flex-col gap-md" id="kyc-timeline">
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-pill bg-success-container text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Application submitted</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">06 Dec 2026, 02:15 PM</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-md">
+            <span id="tl-step2-badge" class="w-7 h-7 rounded-pill bg-success-container text-success flex items-center justify-center shrink-0">
+              <span id="tl-step2-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Document verification</span>
+              <span id="tl-step2-sub" data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Identity &amp; bank details received</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-md">
+            <span id="tl-step3-badge" class="w-7 h-7 rounded-pill bg-warning-container text-warning flex items-center justify-center shrink-0">
+              <span id="tl-step3-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            </span>
+            <div class="flex flex-col">
+              <span id="tl-step3-title" data-design-text-token="label" class="font-label text-label text-text">Final approval</span>
+              <span id="tl-step3-sub" data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Awaiting admin review</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Document Verification Status -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-sm">
+        <h3 data-design-text-token="label" class="font-label text-label text-text mb-xs">Submitted documents</h3>
+        <div class="flex items-center justify-between py-sm border-b border-border">
+          <span data-design-text-token="body" class="font-body text-body text-text">Identity proof (masked)</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-container text-success font-caption text-caption font-semibold">Verified</span>
+        </div>
+        <div class="flex items-center justify-between py-sm border-b border-border">
+          <span data-design-text-token="body" class="font-body text-body text-text">Address proof</span>
+          <span id="doc-address-status" class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-container text-warning font-caption text-caption font-semibold">In review</span>
+        </div>
+        <div class="flex items-center justify-between py-sm">
+          <span data-design-text-token="body" class="font-body text-body text-text">Bank / UPI verification</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-container text-success font-caption text-caption font-semibold">Verified</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Contact Support Action -->
+    <footer class="pt-xl pb-sm flex flex-col gap-sm">
+      <!-- COMPONENT: button-secondary -->
+      <a href="../s8-help-support/HelpAndSupport.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-md bg-surface text-primary border border-primary font-label text-label hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-quick ease-quick">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+        <span data-design-text-token="label">Contact support</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const statusData = {
+      review: {
+        title: 'Under review',
+        chipLabel: 'Under review',
+        chipIcon: 'schedule',
+        chipClass: 'bg-warning-container text-warning',
+        desc: 'Our team is verifying your identity and onboarding documents. Operational features remain locked until approval is complete.',
+        docAddr: 'In review',
+        docAddrClass: 'bg-warning-container text-warning',
+        showCorrection: false,
+        showApproved: false,
+        step3Icon: 'schedule',
+        step3Class: 'bg-warning-container text-warning',
+        step3Title: 'Final approval',
+        step3Sub: 'Awaiting admin review'
+      },
+      more_info: {
+        title: 'More information needed',
+        chipLabel: 'Action needed',
+        chipIcon: 'error_outline',
+        chipClass: 'bg-warning-container text-warning',
+        desc: 'One of your submitted documents could not be verified clearly. Please upload an updated copy to continue.',
+        docAddr: 'Re-upload needed',
+        docAddrClass: 'bg-error-container text-error',
+        showCorrection: true,
+        showApproved: false,
+        step3Icon: 'pause',
+        step3Class: 'bg-disabled text-disabled-text',
+        step3Title: 'Final approval',
+        step3Sub: 'Paused until document update'
+      },
+      approved: {
+        title: 'Application approved',
+        chipLabel: 'Approved',
+        chipIcon: 'check_circle',
+        chipClass: 'bg-success-container text-success',
+        desc: 'Your KYC verification is complete. You can now access your Blupant Partner workspace and receive job requests.',
+        docAddr: 'Verified',
+        docAddrClass: 'bg-success-container text-success',
+        showCorrection: false,
+        showApproved: true,
+        step3Icon: 'check',
+        step3Class: 'bg-success-container text-success',
+        step3Title: 'Approved',
+        step3Sub: '08 Dec 2026, 10:00 AM'
+      },
+      rejected: {
+        title: 'Application not approved',
+        chipLabel: 'Rejected',
+        chipIcon: 'cancel',
+        chipClass: 'bg-error-container text-error',
+        desc: 'Your partner application was not approved because eligibility requirements were not met. Contact support for clarification.',
+        docAddr: 'Not accepted',
+        docAddrClass: 'bg-error-container text-error',
+        showCorrection: false,
+        showApproved: false,
+        step3Icon: 'close',
+        step3Class: 'bg-error-container text-error',
+        step3Title: 'Application closed',
+        step3Sub: 'Contact support for details'
+      }
+    };
+
+    function setAppStatus(key) {
+      const d = statusData[key];
+      document.getElementById('status-title').textContent = d.title;
+      document.getElementById('status-desc').textContent = d.desc;
+      document.getElementById('status-chip-label').textContent = d.chipLabel;
+      document.getElementById('status-chip-icon').textContent = d.chipIcon;
+      document.getElementById('status-chip').className = 'inline-flex items-center gap-xs px-md py-xs rounded-pill font-label text-label shrink-0 ' + d.chipClass;
+
+      const docEl = document.getElementById('doc-address-status');
+      docEl.textContent = d.docAddr;
+      docEl.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-pill font-caption text-caption font-semibold ' + d.docAddrClass;
+
+      document.getElementById('correction-box').classList.toggle('hidden', !d.showCorrection);
+      document.getElementById('correction-box').classList.toggle('flex', d.showCorrection);
+      document.getElementById('approved-box').classList.toggle('hidden', !d.showApproved);
+      document.getElementById('approved-box').classList.toggle('flex', d.showApproved);
+
+      document.getElementById('tl-step3-badge').className = 'w-7 h-7 rounded-pill flex items-center justify-center shrink-0 ' + d.step3Class;
+      document.getElementById('tl-step3-icon').textContent = d.step3Icon;
+      document.getElementById('tl-step3-title').textContent = d.step3Title;
+      document.getElementById('tl-step3-sub').textContent = d.step3Sub;
+
+      ['review', 'more_info', 'approved', 'rejected'].forEach(k => {
+        const tab = document.getElementById('tab-' + k);
+        if (k === key) {
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-text-secondary');
+        } else {
+          tab.classList.remove('bg-primary', 'text-on-primary');
+          tab.classList.add('text-text-secondary');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,105 @@
+services:
+  mongodb:
+    image: mongo:7.0.16
+    container_name: blupant-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-blupant_app}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-blupant_demo_pass}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME:-blupant}
+    entrypoint:
+      - bash
+      - -c
+      - |
+        mkdir -p /etc/mongo
+        echo "blupant-rs-keyfile-secret-2026-demo" > /etc/mongo/keyfile
+        chmod 400 /etc/mongo/keyfile
+        chown mongodb:mongodb /etc/mongo/keyfile
+        exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /etc/mongo/keyfile --bind_all
+    volumes:
+      - blupant_mongo_data:/data/db
+    networks:
+      - blupant_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  mongo-init:
+    image: mongo:7.0.16
+    container_name: blupant-mongo-init
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-blupant_app}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-blupant_demo_pass}
+    volumes:
+      - ./database/init/init-replica.sh:/init-replica.sh:ro
+    entrypoint: ["bash", "/init-replica.sh"]
+    networks:
+      - blupant_net
+    restart: "no"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: blupant-backend
+    restart: unless-stopped
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      BACKEND_PORT: 5000
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      MONGO_URI: ${MONGO_URI:-mongodb://blupant_app:blupant_demo_pass@mongodb:27017/blupant?replicaSet=rs0&authSource=admin}
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-blupant}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change_me_local_dev_access_secret_32chars_min}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change_me_local_dev_refresh_secret_32chars_min}
+      OTP_HMAC_SECRET: ${OTP_HMAC_SECRET:-change_me_local_dev_otp_hmac_secret_32chars}
+      PAYMENT_MODE: ${PAYMENT_MODE:-mock}
+      MOCK_PAYMENT_WEBHOOK_SECRET: ${MOCK_PAYMENT_WEBHOOK_SECRET:-change_me_local_mock_payment_webhook_secret}
+      CRM_MODE: ${CRM_MODE:-mock}
+      CRM_WEBHOOK_SECRET: ${CRM_WEBHOOK_SECRET:-change_me_local_mock_crm_webhook_secret}
+      CRM_REDIRECT_SECRET: ${CRM_REDIRECT_SECRET:-change_me_local_crm_redirect_secret}
+      UPLOAD_DIR: /app/uploads
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - blupant_uploads:/app/uploads
+    networks:
+      - blupant_net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5000/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: blupant-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    networks:
+      - blupant_net
+
+volumes:
+  blupant_mongo_data:
+  blupant_uploads:
+
+networks:
+  blupant_net:
+    driver: bridge
+

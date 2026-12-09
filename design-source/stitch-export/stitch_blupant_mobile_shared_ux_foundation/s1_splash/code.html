@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S1 — Splash | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top safe area & subtle state preview toggle for prototype testing -->
+    <header class="flex items-center justify-end pt-sm">
+      <div class="inline-flex items-center gap-xs p-xs rounded-pill bg-background border border-border" role="group" aria-label="Splash state preview">
+        <button type="button" id="btn-state-loading" onclick="setSplashState(&#39;loading&#39;)" class="px-md py-xs rounded-pill bg-primary text-on-primary font-caption text-caption transition-colors duration-quick ease-quick">
+          <span data-design-text-token="caption">Session check</span>
+        </button>
+        <button type="button" id="btn-state-offline" onclick="setSplashState(&#39;offline&#39;)" class="px-md py-xs rounded-pill text-text-secondary font-caption text-caption hover:text-text transition-colors duration-quick ease-quick">
+          <span data-design-text-token="caption">Offline</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centerpiece: Blupant Wordmark + Minimal Healthcare Visual Element -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-xl text-center">
+      <!-- Minimal healthcare-inspired icon plate -->
+      <div class="w-20 h-20 rounded-xl bg-primary-container flex items-center justify-center border border-border" aria-hidden="true">
+        <svg class="w-10 h-10 text-primary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 34.5C20 34.5 7 26.2 7 15.8C7 11.4 10.4 8 14.7 8C17.2 8 19.4 9.2 20 11C20.6 9.2 22.8 8 25.3 8C29.6 8 33 11.4 33 15.8C33 26.2 20 34.5 20 34.5Z" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M20 15.5V23.5M16 19.5H24" stroke="#08766D" stroke-width="2.25" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <!-- Blupant text wordmark -->
+      <div class="flex flex-col items-center gap-sm">
+        <h1 data-design-text-token="display" class="font-display text-display text-primary tracking-tight">Blupant</h1>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary max-w-[260px] text-pretty">
+          Healthcare assistance &amp; care coordination
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom: Session verification state OR Offline & Retry state -->
+    <footer class="pb-lg">
+      <!-- Loading / Session verification state -->
+      <div id="splash-loading" class="flex flex-col items-center gap-md" role="status" aria-live="polite">
+        <div class="flex items-center gap-sm text-primary">
+          <span class="material-symbols-outlined text-[24px] animate-spin" aria-hidden="true">progress_activity</span>
+          <span data-design-text-token="label" class="font-label text-label text-text-secondary">Checking your session...</span>
+        </div>
+        <div class="w-36 h-1.5 rounded-pill bg-background overflow-hidden border border-border">
+          <div class="w-1/2 h-full bg-primary rounded-pill"></div>
+        </div>
+        <div class="w-full flex flex-col gap-xs pt-sm">
+          <a href="../s2-language-selection/LanguageSelection.html" class="w-full inline-flex items-center justify-center min-h-[48px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+            <span data-design-text-token="label">Continue to language setup</span>
+          </a>
+          <div class="grid grid-cols-2 gap-xs pt-xs">
+            <a href="../c0-customer-home/CustomerHome.html" class="inline-flex items-center justify-center min-h-[40px] px-sm rounded-md bg-background border border-border text-text-secondary font-caption text-caption hover:text-primary">Session: Customer</a>
+            <a href="../p2-provider-home/ProviderHome.html" class="inline-flex items-center justify-center min-h-[40px] px-sm rounded-md bg-background border border-border text-text-secondary font-caption text-caption hover:text-primary">Session: Provider</a>
+            <a href="../v2-vendor-inventory/VendorInventory.html" class="inline-flex items-center justify-center min-h-[40px] px-sm rounded-md bg-background border border-border text-text-secondary font-caption text-caption hover:text-primary">Session: Vendor</a>
+            <a href="../s6-partner-application-status/PartnerApplicationStatus.html" class="inline-flex items-center justify-center min-h-[40px] px-sm rounded-md bg-background border border-border text-text-secondary font-caption text-caption hover:text-primary">Session: Pending</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offline & Retry state (hidden by default) -->
+      <div id="splash-offline" class="hidden flex-col gap-md">
+        <!-- COMPONENT: alert-warning -->
+        <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-md p-lg rounded-lg bg-warning-container text-warning border border-border">
+          <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">wifi_off</span>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label" class="font-label text-label text-warning">Unable to connect</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text">Check your mobile data or Wi-Fi connection and try again.</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="setSplashState(&#39;loading&#39;)" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed active:bg-primary-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 transition-colors duration-quick ease-quick">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label">Retry connection</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setSplashState(state) {
+      const loadingEl = document.getElementById('splash-loading');
+      const offlineEl = document.getElementById('splash-offline');
+      const btnLoading = document.getElementById('btn-state-loading');
+      const btnOffline = document.getElementById('btn-state-offline');
+
+      if (state === 'offline') {
+        loadingEl.classList.add('hidden');
+        loadingEl.classList.remove('flex');
+        offlineEl.classList.remove('hidden');
+        offlineEl.classList.add('flex');
+        btnOffline.classList.add('bg-primary', 'text-on-primary');
+        btnOffline.classList.remove('text-text-secondary');
+        btnLoading.classList.remove('bg-primary', 'text-on-primary');
+        btnLoading.classList.add('text-text-secondary');
+      } else {
+        offlineEl.classList.add('hidden');
+        offlineEl.classList.remove('flex');
+        loadingEl.classList.remove('hidden');
+        loadingEl.classList.add('flex');
+        btnLoading.classList.add('bg-primary', 'text-on-primary');
+        btnLoading.classList.remove('text-text-secondary');
+        btnOffline.classList.remove('bg-primary', 'text-on-primary');
+        btnOffline.classList.add('text-text-secondary');
+      }
+    }
+  </script>
+
+
+</body></html>

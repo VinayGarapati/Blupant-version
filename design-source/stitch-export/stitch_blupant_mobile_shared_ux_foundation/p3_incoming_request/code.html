@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P3 — Incoming Request | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top State Preview Switcher -->
+    <header class="pt-sm pb-md flex items-center justify-between min-h-[56px]">
+      <span class="px-md py-xs rounded-pill bg-primary-container text-primary font-caption text-caption">Immediate request</span>
+      <div class="inline-flex gap-xs p-xs rounded-pill bg-surface border border-border">
+        <button type="button" onclick="setReqState(&#39;active&#39;)" class="px-sm py-xs rounded-pill bg-primary text-on-primary font-caption text-caption">Active</button>
+        <button type="button" onclick="setReqState(&#39;taken&#39;)" class="px-sm py-xs rounded-pill text-text-secondary font-caption text-caption">Taken</button>
+        <button type="button" onclick="setReqState(&#39;expired&#39;)" class="px-sm py-xs rounded-pill text-text-secondary font-caption text-caption">Expired</button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col items-center justify-center gap-xl">
+      <h1 id="req-heading" data-design-text-token="heading" class="font-heading text-heading text-text text-center">New service request</h1>
+
+      <!-- Circular Countdown Indicator (Illustrative 20s) -->
+      <div id="req-timer-box" class="relative w-28 h-28 flex items-center justify-center">
+        <svg class="w-28 h-28 -rotate-90" viewBox="0 0 112 112" aria-hidden="true">
+          <circle cx="56" cy="56" r="48" stroke="#D5DFEC" stroke-width="8" fill="#FFFFFF"></circle>
+          <circle cx="56" cy="56" r="48" stroke="#1456C0" stroke-width="8" fill="none" stroke-dasharray="301.6" stroke-dashoffset="60" stroke-linecap="round"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="req-sec" data-design-text-token="amount" class="font-amount text-amount text-primary tabular-nums">16</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">sec</span>
+        </div>
+      </div>
+
+      <!-- Request Summary Card -->
+      <article class="w-full bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex items-center gap-md">
+            <span class="w-12 h-12 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_hospital</span>
+            </span>
+            <div class="flex flex-col">
+              <h2 data-design-text-token="section" class="font-section text-section text-text">Hospital Appointment</h2>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Ref #BP-4928 • 2.4 km away</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs pt-sm border-t border-border">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Apollo Hospitals, Jubilee Hills, Hyderabad</span>
+          <div class="flex items-center justify-between pt-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Estimated earnings</span>
+            <span data-design-text-token="amount" class="font-amount text-amount text-primary tabular-nums">₹450</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Already Taken / Expired Banner -->
+      <div id="req-alert" role="alert" class="hidden w-full items-start gap-sm p-md rounded-lg bg-warning-container text-warning border border-border">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">info</span>
+        <span id="req-alert-text" data-design-text-token="caption" class="font-caption text-caption text-text"></span>
+      </div>
+    </main>
+
+    <!-- Primary & Secondary Actions -->
+    <footer class="pt-xl pb-sm flex flex-col gap-sm">
+      <a id="req-accept-btn" href="../p4-navigate-to-location/NavigateToLocation.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">Accept request</span>
+      </a>
+      <a href="../p2-provider-home/ProviderHome.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-surface text-text border border-border font-label text-label hover:bg-background">
+        <span data-design-text-token="label">Reject</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setReqState(st) {
+      const alertEl = document.getElementById('req-alert');
+      const alertTxt = document.getElementById('req-alert-text');
+      const acceptBtn = document.getElementById('req-accept-btn');
+      const timerBox = document.getElementById('req-timer-box');
+
+      if (st === 'taken') {
+        alertEl.classList.remove('hidden');
+        alertEl.classList.add('flex');
+        alertTxt.textContent = 'Already taken — another provider confirmed this request first.';
+        timerBox.classList.add('opacity-50');
+        acceptBtn.classList.add('pointer-events-none', 'bg-disabled', 'text-disabled-text');
+        acceptBtn.classList.remove('bg-primary', 'text-on-primary');
+      } else if (st === 'expired') {
+        alertEl.classList.remove('hidden');
+        alertEl.classList.add('flex');
+        alertTxt.textContent = 'Request expired before server confirmation.';
+        timerBox.classList.add('opacity-50');
+        acceptBtn.classList.add('pointer-events-none', 'bg-disabled', 'text-disabled-text');
+        acceptBtn.classList.remove('bg-primary', 'text-on-primary');
+      } else {
+        alertEl.classList.add('hidden');
+        alertEl.classList.remove('flex');
+        timerBox.classList.remove('opacity-50');
+        acceptBtn.classList.remove('pointer-events-none', 'bg-disabled', 'text-disabled-text');
+        acceptBtn.classList.add('bg-primary', 'text-on-primary');
+      }
+    }
+  </script>
+
+
+</body></html>

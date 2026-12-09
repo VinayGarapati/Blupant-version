@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C2-C — Nurse / Wound Dressing | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar + Step 2 of 6 -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-md flex flex-col gap-sm sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <div class="flex items-center gap-sm">
+          <a href="../c1-choose-service/ChooseService.html?service=nurse" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="section" class="font-section text-section text-text">Nurse / Wound Dressing</h1>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Step 2 of 6</span>
+      </div>
+      <div class="w-full h-1.5 rounded-pill bg-background overflow-hidden" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="6">
+        <div class="w-2/6 h-full bg-primary rounded-pill"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Patient Details -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Patient name &amp; age <span class="text-error" aria-hidden="true">*</span></span>
+        <input type="text" value="Savitri Devi, 68 yrs" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+      </label>
+
+      <!-- Wound Type -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Wound / care type <span class="text-error" aria-hidden="true">*</span></span>
+        <select class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+          <option>Post-surgical wound dressing</option>
+          <option>Minor laceration / suture care</option>
+          <option>Diabetic foot dressing (per doctor&#39;s note)</option>
+          <option>IM / IV injection per prescription</option>
+        </select>
+      </label>
+
+      <!-- Doctor's Notes Upload with Progress / Success / Failure Preview -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label" class="font-label text-label text-text">Doctor&#39;s notes / prescription <span class="text-error" aria-hidden="true">*</span></span>
+          <div class="inline-flex gap-xs">
+            <button type="button" onclick="setUploadState(&#39;success&#39;)" class="px-sm py-xs rounded-sm bg-primary-container text-primary font-caption text-caption">Uploaded</button>
+            <button type="button" onclick="setUploadState(&#39;progress&#39;)" class="px-sm py-xs rounded-sm bg-surface border border-border text-text-secondary font-caption text-caption">Uploading</button>
+            <button type="button" onclick="setUploadState(&#39;error&#39;)" class="px-sm py-xs rounded-sm bg-surface border border-border text-text-secondary font-caption text-caption">Failed</button>
+          </div>
+        </div>
+
+        <!-- Success state -->
+        <div id="up-success" class="bg-surface border border-border rounded-lg p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-11 h-11 rounded-md bg-success-container text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">discharge_note.pdf</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-success">Uploaded • Verified format</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Remove document" class="w-10 h-10 rounded-md text-text-secondary hover:bg-background flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_outline</span>
+          </button>
+        </div>
+
+        <!-- Progress state -->
+        <div id="up-progress" class="hidden bg-surface border border-border rounded-lg p-md flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label" class="font-label text-label text-text">Uploading discharge_note.pdf...</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-primary tabular-nums">65%</span>
+          </div>
+          <div class="w-full h-2 rounded-pill bg-background overflow-hidden">
+            <div class="w-2/3 h-full bg-primary rounded-pill"></div>
+          </div>
+        </div>
+
+        <!-- Error state -->
+        <div id="up-error" class="hidden bg-error-container border border-error rounded-lg p-md items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm text-error">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-error">Upload failed. File must be PDF or JPG under 5 MB.</span>
+          </div>
+          <button type="button" onclick="setUploadState(&#39;success&#39;)" class="font-label text-label text-primary underline shrink-0">Retry</button>
+        </div>
+      </section>
+
+      <!-- Service Address -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Service address <span class="text-error" aria-hidden="true">*</span></span>
+        <input type="text" value="Flat 402, Sri Sai Residency, Banjara Hills, Hyderabad" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+      </label>
+
+      <!-- Date & Available Time Slots -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Preferred date <span class="text-error" aria-hidden="true">*</span></span>
+        <input type="date" value="2026-12-12" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border tabular-nums">
+      </label>
+
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Available time slots <span class="text-error" aria-hidden="true">*</span></legend>
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" class="min-h-[48px] px-sm rounded-md bg-primary-container border-2 border-primary font-caption text-caption text-primary font-semibold tabular-nums">10:00 AM</button>
+          <button type="button" class="min-h-[48px] px-sm rounded-md bg-surface border border-border font-caption text-caption text-text tabular-nums">01:00 PM</button>
+          <button type="button" class="min-h-[48px] px-sm rounded-md bg-surface border border-border font-caption text-caption text-text tabular-nums">04:30 PM</button>
+        </div>
+      </fieldset>
+
+      <!-- Nurse Gender Preference -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Nurse gender preference</legend>
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="flex items-center gap-sm min-h-[48px] px-md rounded-md bg-primary-container border-2 border-primary cursor-pointer">
+            <input type="radio" name="nurse_gender" value="women" checked class="w-4 h-4 text-primary">
+            <span data-design-text-token="label" class="font-label text-label text-text">Women</span>
+          </label>
+          <label class="flex items-center gap-sm min-h-[48px] px-md rounded-md bg-surface border border-border cursor-pointer">
+            <input type="radio" name="nurse_gender" value="no_pref" class="w-4 h-4 text-primary">
+            <span data-design-text-token="label" class="font-label text-label text-text">No preference</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Sensitive Medical Information Consent -->
+      <div class="bg-surface border border-border rounded-lg p-md">
+        <label class="flex items-start gap-md min-h-[48px] cursor-pointer">
+          <input type="checkbox" checked class="mt-0.5 w-5 h-5 rounded-sm border-control-border text-primary focus:ring-focus">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">
+            I consent to sharing the uploaded doctor&#39;s notes solely with my assigned nurse for care preparation, in accordance with Blupant&#39;s Privacy Policy. <span class="text-error" aria-hidden="true">*</span>
+          </span>
+        </label>
+      </div>
+    </main>
+
+    <!-- Sticky Continue -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <a href="../c3-service-preferences/ServicePreferences.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed transition-colors duration-quick ease-quick">
+        <span data-design-text-token="label">Continue</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setUploadState(st) {
+      document.getElementById('up-success').classList.toggle('hidden', st !== 'success');
+      document.getElementById('up-success').classList.toggle('flex', st === 'success');
+      document.getElementById('up-progress').classList.toggle('hidden', st !== 'progress');
+      document.getElementById('up-progress').classList.toggle('flex', st === 'progress');
+      document.getElementById('up-error').classList.toggle('hidden', st !== 'error');
+      document.getElementById('up-error').classList.toggle('flex', st === 'error');
+    }
+  </script>
+
+
+</body></html>

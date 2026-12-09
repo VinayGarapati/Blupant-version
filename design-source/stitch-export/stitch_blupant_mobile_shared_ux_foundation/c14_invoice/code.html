@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C14 — Invoice | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between min-h-[56px] sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../c15-my-bookings/MyBookings.html" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="section" class="font-section text-section text-text">Invoice</h1>
+      </div>
+      <span data-design-text-token="label" class="font-label text-label text-primary">Blupant</span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Invoice Header Card -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Invoice #INV-BP-2026-4920</span>
+            <span data-design-text-token="label" class="font-label text-label text-text tabular-nums">Booking #BP-4920</span>
+          </div>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-success-container text-success font-label text-label">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            Paid
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-xs pt-sm border-t border-border">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Service date: 12 Dec 2026</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Customer: Ananya Sharma</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Provider: Karthik Reddy (Care Assistant)</span>
+        </div>
+      </section>
+
+      <!-- Combined Itemized Bill -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text">Itemized charges</h2>
+        <div class="flex flex-col gap-sm">
+          <div class="flex justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Hospital Appointment assistance</span>
+            <span data-design-text-token="body" class="font-body text-body text-text tabular-nums">₹950</span>
+          </div>
+          <div class="flex justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Distance &amp; visit support</span>
+            <span data-design-text-token="body" class="font-body text-body text-text tabular-nums">₹150</span>
+          </div>
+          <div class="flex justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Equipment: Folding Wheelchair</span>
+            <span data-design-text-token="body" class="font-body text-body text-text tabular-nums">₹250</span>
+          </div>
+          <div class="flex justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Applicable taxes (GST 18%)</span>
+            <span data-design-text-token="body" class="font-body text-body text-text tabular-nums">₹243</span>
+          </div>
+          <div class="flex justify-between pt-md border-t border-border">
+            <span data-design-text-token="section" class="font-section text-section text-text">Total paid</span>
+            <span data-design-text-token="section" class="font-section text-section text-primary tabular-nums">₹1,593</span>
+          </div>
+        </div>
+        <div class="pt-sm border-t border-border flex items-center justify-between">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Payment method</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text tabular-nums">UPI ••••4321</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Actions -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md flex flex-col gap-sm">
+      <button type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+        <span data-design-text-token="label">Download PDF</span>
+      </button>
+      <a href="../s8-help-support/HelpAndSupport.html" class="w-full inline-flex items-center justify-center min-h-[48px] px-lg rounded-md bg-surface text-primary border border-primary font-label text-label hover:bg-primary-container">
+        <span data-design-text-token="label">Raise an issue</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

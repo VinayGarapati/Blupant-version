@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C7 — Finding Provider | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="pt-sm pb-md flex items-center justify-between min-h-[56px]">
+      <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Booking #BP-4920</span>
+      <a href="../s8-help-support/HelpAndSupport.html" class="inline-flex items-center gap-xs min-h-[48px] px-sm font-label text-label text-primary hover:underline">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help_outline</span>
+        <span data-design-text-token="label">Help</span>
+      </a>
+    </header>
+
+    <!-- State Switcher -->
+    <div class="pb-lg">
+      <div class="grid grid-cols-3 gap-xs p-xs rounded-lg bg-surface border border-border" role="tablist">
+        <button type="button" onclick="setFindState(&#39;searching&#39;)" class="min-h-[36px] rounded-md bg-primary text-on-primary font-caption text-caption">Searching</button>
+        <button type="button" onclick="setFindState(&#39;scheduled&#39;)" class="min-h-[36px] rounded-md text-text-secondary font-caption text-caption">Scheduled</button>
+        <button type="button" onclick="setFindState(&#39;none&#39;)" class="min-h-[36px] rounded-md text-text-secondary font-caption text-caption">No match</button>
+      </div>
+    </div>
+
+    <main class="flex-1 flex flex-col items-center justify-center text-center gap-xl">
+      <!-- Radar-style Search Illustration -->
+      <div class="relative w-36 h-36 flex items-center justify-center" aria-hidden="true">
+        <div class="absolute inset-0 rounded-pill bg-primary-container border border-border"></div>
+        <div class="absolute inset-4 rounded-pill bg-surface border border-border"></div>
+        <div class="relative w-16 h-16 rounded-pill bg-primary text-on-primary flex items-center justify-center">
+          <span id="find-icon" class="material-symbols-outlined text-[32px]">person_search</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-sm max-w-[300px]">
+        <h1 id="find-title" data-design-text-token="heading" class="font-heading text-heading text-text text-balance">Finding an available provider</h1>
+        <p id="find-desc" data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+          Matching your Hospital Appointment request with verified nearby assistants.
+        </p>
+      </div>
+
+      <!-- Booking Summary Pill Card -->
+      <section class="w-full bg-surface border border-border rounded-lg p-lg flex flex-col gap-sm text-left">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label" class="font-label text-label text-text">Hospital Appointment</span>
+          <span id="find-chip" class="px-sm py-xs rounded-pill bg-warning-container text-warning font-caption text-caption">Searching</span>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Apollo Hospitals, Jubilee Hills, Hyderabad</span>
+      </section>
+    </main>
+
+    <!-- Bottom Actions -->
+    <footer class="pt-xl pb-sm flex flex-col gap-sm">
+      <a href="../c8-provider-assigned/ProviderAssigned.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">Continue to assigned provider</span>
+      </a>
+      <a href="../c16-cancel-booking/CancelBooking.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-surface text-error border border-border font-label text-label hover:bg-error-container">
+        <span data-design-text-token="label">Cancel booking</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setFindState(st) {
+      const title = document.getElementById('find-title');
+      const desc = document.getElementById('find-desc');
+      const chip = document.getElementById('find-chip');
+      const icon = document.getElementById('find-icon');
+
+      if (st === 'scheduled') {
+        title.textContent = 'Awaiting scheduled assignment';
+        desc.textContent = 'Your booking for 12 Dec 2026 is confirmed. A provider will be assigned closer to your scheduled slot.';
+        chip.textContent = 'Scheduled';
+        chip.className = 'px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption';
+        icon.textContent = 'event_available';
+      } else if (st === 'none') {
+        title.textContent = 'No provider found';
+        desc.textContent = 'All nearby providers are currently occupied. A full refund of ₹1,593 has been initiated to your original payment method.';
+        chip.textContent = 'Refund initiated';
+        chip.className = 'px-sm py-xs rounded-pill bg-error-container text-error font-caption text-caption';
+        icon.textContent = 'currency_rupee';
+      } else {
+        title.textContent = 'Finding an available provider';
+        desc.textContent = 'Matching your Hospital Appointment request with verified nearby assistants.';
+        chip.textContent = 'Searching';
+        chip.className = 'px-sm py-xs rounded-pill bg-warning-container text-warning font-caption text-caption';
+        icon.textContent = 'person_search';
+      }
+    }
+  </script>
+
+
+</body></html>

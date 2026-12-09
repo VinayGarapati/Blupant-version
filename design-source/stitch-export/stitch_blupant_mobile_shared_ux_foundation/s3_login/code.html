@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S3 — Login | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header with Blupant Wordmark -->
+    <header class="pt-sm pb-md flex items-center justify-between min-h-[56px]">
+      <span data-design-text-token="section" class="font-section text-section text-primary">Blupant</span>
+      <a href="../s2-language-selection/LanguageSelection.html" class="inline-flex items-center gap-xs min-h-[48px] px-sm rounded-md text-text-secondary hover:text-text font-label text-label">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">translate</span>
+        <span data-design-text-token="label">EN</span>
+      </a>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 flex flex-col gap-xl">
+      <!-- Welcoming healthcare-themed line illustration -->
+      <div class="w-full py-lg px-lg rounded-lg bg-primary-container border border-border flex items-center justify-center" aria-hidden="true">
+        <svg class="w-40 h-24 text-primary" viewBox="0 0 160 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="48" r="34" fill="#FFFFFF" stroke="#D5DFEC" stroke-width="1.5"></circle>
+          <path d="M63 51C63 45.5 67.5 41 73 41C76.2 41 78.6 42.5 80 44.8C81.4 42.5 83.8 41 87 41C92.5 41 97 45.5 97 51C97 61 80 70 80 70C80 70 63 61 63 51Z" stroke="#1456C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M80 50V58M76 54H84" stroke="#08766D" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M36 48H46M114 48H124" stroke="#08766D" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="3 3"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <h1 data-design-text-token="heading" class="font-heading text-heading text-text text-balance">Enter your mobile number</h1>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+          We will send a 6-digit verification code via SMS to sign in or create your account.
+        </p>
+      </div>
+
+      <form id="login-form" onsubmit="handleSendOtp(event)" class="flex flex-col gap-lg" novalidate>
+        <!-- COMPONENT: input-field-phone -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label" class="font-label text-label text-text">Mobile number <span class="text-error" aria-hidden="true">*</span></span>
+          <div id="phone-wrapper" class="flex items-center min-h-[52px] rounded-md bg-surface border border-control-border focus-within:border-focus focus-within:ring-1 focus-within:ring-focus overflow-hidden transition-colors duration-quick ease-quick">
+            <span class="px-md py-md font-label text-label text-text border-r border-border bg-background select-none tabular-nums">+91</span>
+            <input id="mobile-input" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" oninput="handlePhoneInput(this)" aria-describedby="phone-hint phone-error" class="w-full min-h-[52px] px-md bg-transparent text-text font-body text-body border-0 focus:ring-0 focus:outline-none tabular-nums placeholder:text-text-secondary">
+          </div>
+          <span id="phone-hint" data-design-text-token="caption" class="font-caption text-caption text-text-secondary">10-digit Indian mobile number</span>
+          <span id="phone-error" role="alert" data-design-text-token="caption" class="hidden font-caption text-caption text-error items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            Please enter a valid 10-digit mobile number starting with 6–9.
+          </span>
+        </label>
+
+        <!-- Primary CTA: Send OTP (disabled by default until 10 digits or click triggers validation) -->
+        <!-- COMPONENT: button-primary -->
+        <button id="send-otp-btn" data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-md bg-disabled text-disabled-text font-label text-label transition-colors duration-quick ease-quick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2">
+          <span id="send-otp-spinner" class="hidden material-symbols-outlined text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+          <span id="send-otp-label" data-design-text-token="label">Send OTP</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Footer Links -->
+    <footer class="pt-xl pb-sm flex flex-col items-center gap-md text-center">
+      <a href="../s6-partner-application-status/PartnerApplicationStatus.html" class="inline-flex items-center justify-center min-h-[48px] px-md font-label text-label text-primary hover:underline">
+        <span data-design-text-token="label">Join as partner</span>
+      </a>
+      <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary text-pretty">
+        By continuing, you agree to Blupant&#39;s
+        <a href="../s9-settings/Settings.html" class="text-primary underline">Terms &amp; Conditions</a> and
+        <a href="../s9-settings/Settings.html" class="text-primary underline">Privacy Policy</a>.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function handlePhoneInput(input) {
+      input.value = input.value.replace(/\D/g, '').slice(0, 10);
+      const btn = document.getElementById('send-otp-btn');
+      const errorEl = document.getElementById('phone-error');
+      const wrapper = document.getElementById('phone-wrapper');
+
+      errorEl.classList.add('hidden');
+      errorEl.classList.remove('flex');
+      wrapper.classList.remove('border-error', 'border-2');
+      wrapper.classList.add('border-control-border', 'border');
+
+      if (input.value.length === 10) {
+        btn.classList.remove('bg-disabled', 'text-disabled-text');
+        btn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-pressed');
+      } else {
+        btn.classList.add('bg-disabled', 'text-disabled-text');
+        btn.classList.remove('bg-primary', 'text-on-primary', 'hover:bg-primary-pressed');
+      }
+    }
+
+    function handleSendOtp(e) {
+      e.preventDefault();
+      const input = document.getElementById('mobile-input');
+      const errorEl = document.getElementById('phone-error');
+      const wrapper = document.getElementById('phone-wrapper');
+      const btn = document.getElementById('send-otp-btn');
+      const spinner = document.getElementById('send-otp-spinner');
+      const label = document.getElementById('send-otp-label');
+
+      const isValid = /^[6-9]\d{9}$/.test(input.value);
+      if (!isValid) {
+        errorEl.classList.remove('hidden');
+        errorEl.classList.add('flex');
+        wrapper.classList.remove('border-control-border', 'border');
+        wrapper.classList.add('border-error', 'border-2');
+        input.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('bg-primary-pressed');
+      spinner.classList.remove('hidden');
+      label.textContent = 'Sending OTP...';
+
+      setTimeout(() => {
+        window.location.href = '../s4-otp-verification/OtpVerification.html';
+      }, 600);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2 — Provider Home | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-border px-lg py-md flex items-center justify-between gap-sm sticky top-0 z-20">
+      <div class="flex items-center gap-md">
+        <div class="w-12 h-12 rounded-pill bg-primary-container text-primary flex items-center justify-center border border-border shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Good morning</span>
+          <h1 data-design-text-token="label" class="font-label text-label text-text">Karthik Reddy</h1>
+          <span data-design-text-token="caption" class="font-caption text-caption text-secondary">Healthcare Assistant</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-xs">
+        <a href="../s7-notifications/Notifications.html" aria-label="Notifications" class="inline-flex items-center justify-center w-11 h-11 rounded-md text-text hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        </a>
+        <a href="../s8-help-support/HelpAndSupport.html" aria-label="Help and support" class="inline-flex items-center justify-center w-11 h-11 rounded-md text-primary hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">help_outline</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-xl px-lg py-lg pb-xxl">
+      <!-- Availability Card (Online / Offline / Permission Denied) -->
+      <section id="avail-card" class="bg-success-container border border-success rounded-lg p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span id="avail-dot" class="w-3 h-3 rounded-pill bg-success inline-block" aria-hidden="true"></span>
+            <h2 id="avail-title" data-design-text-token="section" class="font-section text-section text-text">You&#39;re online</h2>
+          </div>
+          <button type="button" id="avail-toggle" role="switch" aria-checked="true" onclick="toggleAvailability()" aria-label="Availability status" class="relative inline-flex items-center w-14 h-8 rounded-pill bg-success transition-colors duration-quick ease-quick">
+            <span class="inline-block w-6 h-6 rounded-pill bg-on-primary translate-x-7 transition-transform duration-quick ease-quick"></span>
+          </button>
+        </div>
+        <p id="avail-desc" data-design-text-token="caption" class="font-caption text-caption text-text">
+          You can receive new service requests. Location sharing is enabled for matching.
+        </p>
+      </section>
+
+      <!-- Today's Performance -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label" class="font-label text-label text-text-secondary">Today&#39;s performance</h2>
+        <div class="grid grid-cols-2 gap-md">
+          <div class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Today&#39;s earnings</span>
+            <span data-design-text-token="section" class="font-section text-section text-text tabular-nums">₹1,250</span>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs">
+            <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Completed jobs</span>
+            <span data-design-text-token="section" class="font-section text-section text-text tabular-nums">04</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Job Card -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="label" class="font-label text-label text-text-secondary">Active job</h2>
+          <a href="../p3-incoming-request/IncomingRequest.html" class="font-caption text-caption text-primary hover:underline">Preview incoming request</a>
+        </div>
+        <article class="bg-surface border-2 border-primary rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_hospital</span>
+              </span>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="label" class="font-label text-label text-text">Hospital Appointment</h3>
+                <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Booking #BP-4920</span>
+              </div>
+            </div>
+            <span class="px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption">Assigned</span>
+          </div>
+
+          <div class="flex flex-col gap-xs text-text-secondary">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Apollo Hospitals, Jubilee Hills, Hyderabad</span>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Today, 09:30 AM</span>
+              <span data-design-text-token="label" class="font-label text-label text-text tabular-nums">₹450</span>
+            </div>
+          </div>
+
+          <a href="../p4-navigate-to-location/NavigateToLocation.html" class="w-full inline-flex items-center justify-center min-h-[52px] rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+            <span data-design-text-token="label">Continue job</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- Upcoming Scheduled Jobs -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="label" class="font-label text-label text-text-secondary">Upcoming scheduled jobs</h2>
+          <a href="../p8-scheduled-jobs/ScheduledJobs.html" class="font-label text-label text-primary hover:underline">View all</a>
+        </div>
+        <a href="../p8-scheduled-jobs/ScheduledJobs.html" class="bg-surface border border-border rounded-lg p-lg flex items-center justify-between gap-md hover:border-control-border">
+          <div class="flex items-center gap-md">
+            <div class="w-12 h-12 rounded-md bg-primary-container text-primary flex flex-col items-center justify-center shrink-0">
+              <span data-design-text-token="caption" class="font-caption text-caption text-primary">DEC</span>
+              <span data-design-text-token="label" class="font-label text-label text-primary tabular-nums">12</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Hourly Assistance</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">02:00 PM • 2 hours • ₹600</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Persistent Provider Bottom Navigation (Home Active) -->
+    <nav aria-label="Provider navigation" class="sticky bottom-0 z-20 bg-surface border-t border-border min-h-[72px] px-sm py-xs grid grid-cols-4 items-center">
+      <a href="ProviderHome.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-primary">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill bg-primary-container text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-primary">Home</span>
+      </a>
+      <a href="../p8-scheduled-jobs/ScheduledJobs.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">work_outline</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Jobs</span>
+      </a>
+      <a href="../p9-earnings/Earnings.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Earnings</span>
+      </a>
+      <a href="../p10-provider-profile/ProviderProfile.html" class="flex flex-col items-center justify-center gap-xs min-h-[48px] text-text-secondary hover:text-text">
+        <span class="inline-flex items-center justify-center px-md py-xs rounded-pill">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        </span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleAvailability() {
+      const btn = document.getElementById('avail-toggle');
+      const card = document.getElementById('avail-card');
+      const dot = document.getElementById('avail-dot');
+      const title = document.getElementById('avail-title');
+      const desc = document.getElementById('avail-desc');
+      const thumb = btn.querySelector('span');
+      const isOn = btn.getAttribute('aria-checked') === 'true';
+
+      if (isOn) {
+        btn.setAttribute('aria-checked', 'false');
+        btn.classList.remove('bg-success');
+        btn.classList.add('bg-disabled', 'border', 'border-control-border');
+        thumb.classList.remove('translate-x-7', 'bg-on-primary');
+        thumb.classList.add('translate-x-1', 'bg-surface', 'border', 'border-control-border');
+        card.classList.remove('bg-success-container', 'border-success');
+        card.classList.add('bg-surface', 'border-border');
+        dot.classList.remove('bg-success');
+        dot.classList.add('bg-disabled-text');
+        title.textContent = "You're offline";
+        desc.textContent = 'Go online to receive service requests. Location sharing is paused while offline.';
+      } else {
+        btn.setAttribute('aria-checked', 'true');
+        btn.classList.add('bg-success');
+        btn.classList.remove('bg-disabled', 'border', 'border-control-border');
+        thumb.classList.add('translate-x-7', 'bg-on-primary');
+        thumb.classList.remove('translate-x-1', 'bg-surface', 'border', 'border-control-border');
+        card.classList.add('bg-success-container', 'border-success');
+        card.classList.remove('bg-surface', 'border-border');
+        dot.classList.add('bg-success');
+        dot.classList.remove('bg-disabled-text');
+        title.textContent = "You're online";
+        desc.textContent = 'You can receive new service requests. Location sharing is enabled for matching.';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "name": "blupant-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "test:e2e": "npx playwright test",
+    "build:frontend": "npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1"
+  }
+}
+

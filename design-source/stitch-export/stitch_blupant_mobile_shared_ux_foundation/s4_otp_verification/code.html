@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S4 — OTP Verification | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar with Back Navigation & State Preview -->
+    <header class="pt-sm pb-md flex items-center justify-between min-h-[56px]">
+      <!-- COMPONENT: button-icon -->
+      <a href="../s3-login/Login.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-quick ease-quick">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="inline-flex items-center gap-xs p-xs rounded-pill bg-surface border border-border" role="group" aria-label="OTP state preview">
+        <button type="button" onclick="setOtpState(&#39;default&#39;)" class="px-sm py-xs rounded-pill text-caption font-caption font-semibold bg-primary-container text-primary">Default</button>
+        <button type="button" onclick="setOtpState(&#39;invalid&#39;)" class="px-sm py-xs rounded-pill text-caption font-caption font-semibold text-text-secondary hover:text-text">Incorrect</button>
+        <button type="button" onclick="setOtpState(&#39;expired&#39;)" class="px-sm py-xs rounded-pill text-caption font-caption font-semibold text-text-secondary hover:text-text">Expired</button>
+      </div>
+    </header>
+
+    <!-- Main Verification Form -->
+    <main class="flex-1 flex flex-col gap-xl pt-md">
+      <div class="w-12 h-12 rounded-lg bg-primary-container text-primary flex items-center justify-center border border-border">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <h1 data-design-text-token="heading" class="font-heading text-heading text-text text-balance">Verify your mobile number</h1>
+        <div class="flex flex-wrap items-center gap-sm">
+          <p data-design-text-token="body" class="font-body text-body text-text-secondary tabular-nums">
+            Enter the 6-digit code sent to <strong class="font-semibold text-text">+91 ••••••4321</strong>
+          </p>
+          <a href="../s3-login/Login.html" class="font-label text-label text-primary hover:underline py-xs">Edit number</a>
+        </div>
+      </div>
+
+      <form onsubmit="verifyOtp(event)" class="flex flex-col gap-lg" novalidate>
+        <!-- Six-digit OTP input with individual boxes -->
+        <fieldset class="flex flex-col gap-sm">
+          <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">6-digit verification code</legend>
+          <div class="grid grid-cols-6 gap-sm" id="otp-grid">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" class="otp-box w-full h-[52px] text-center rounded-md bg-surface border border-control-border font-section text-section text-text tabular-nums focus:border-focus focus:ring-1 focus:ring-focus focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" class="otp-box w-full h-[52px] text-center rounded-md bg-surface border border-control-border font-section text-section text-text tabular-nums focus:border-focus focus:ring-1 focus:ring-focus focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" class="otp-box w-full h-[52px] text-center rounded-md bg-surface border border-control-border font-section text-section text-text tabular-nums focus:border-focus focus:ring-1 focus:ring-focus focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" class="otp-box w-full h-[52px] text-center rounded-md bg-surface border border-control-border font-section text-section text-text tabular-nums focus:border-focus focus:ring-1 focus:ring-focus focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" class="otp-box w-full h-[52px] text-center rounded-md bg-surface border border-control-border font-section text-section text-text tabular-nums focus:border-focus focus:ring-1 focus:ring-focus focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" class="otp-box w-full h-[52px] text-center rounded-md bg-surface border border-control-border font-section text-section text-text tabular-nums focus:border-focus focus:ring-1 focus:ring-focus focus:outline-none">
+          </div>
+
+          <!-- Error / Expired Alert -->
+          <div id="otp-alert" role="alert" class="hidden items-start gap-sm p-md rounded-md bg-error-container text-error border border-border">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+            <span id="otp-alert-text" data-design-text-token="caption" class="font-caption text-caption text-error"></span>
+          </div>
+        </fieldset>
+
+        <!-- Resend countdown & action -->
+        <div class="flex items-center justify-between min-h-[48px]">
+          <span id="countdown-text" data-design-text-token="label" class="font-label text-label text-text-secondary tabular-nums">
+            Resend OTP in 00:30
+          </span>
+          <button id="resend-btn" type="button" disabled onclick="resendOtp()" class="min-h-[48px] px-sm font-label text-label text-disabled-text cursor-not-allowed transition-colors duration-quick ease-quick">
+            <span data-design-text-token="label">Resend OTP</span>
+          </button>
+        </div>
+
+        <!-- Primary CTA: Verify -->
+        <!-- COMPONENT: button-primary -->
+        <button id="verify-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed active:bg-primary-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 transition-colors duration-quick ease-quick">
+          <span id="verify-spinner" class="hidden material-symbols-outlined text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+          <span id="verify-label" data-design-text-token="label">Verify</span>
+        </button>
+      </form>
+    </main>
+
+    <footer class="pt-xl pb-sm text-center">
+      <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">
+        Supports SMS autofill and clipboard paste
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('.otp-box'));
+    let timer = 30;
+    let intervalId = null;
+
+    function startCountdown() {
+      clearInterval(intervalId);
+      timer = 30;
+      const countdownEl = document.getElementById('countdown-text');
+      const resendBtn = document.getElementById('resend-btn');
+      resendBtn.disabled = true;
+      resendBtn.classList.add('text-disabled-text', 'cursor-not-allowed');
+      resendBtn.classList.remove('text-primary', 'hover:underline', 'cursor-pointer');
+
+      intervalId = setInterval(() => {
+        timer--;
+        const sec = String(timer).padStart(2, '0');
+        countdownEl.textContent = 'Resend OTP in 00:' + sec;
+        if (timer <= 0) {
+          clearInterval(intervalId);
+          countdownEl.textContent = 'Didn’t receive the code?';
+          resendBtn.disabled = false;
+          resendBtn.classList.remove('text-disabled-text', 'cursor-not-allowed');
+          resendBtn.classList.add('text-primary', 'hover:underline', 'cursor-pointer');
+        }
+      }, 1000);
+    }
+
+    startCountdown();
+
+    boxes.forEach((box, idx) => {
+      box.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val.slice(-1);
+        if (val && idx < boxes.length - 1) boxes[idx + 1].focus();
+      });
+
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          boxes[idx - 1].focus();
+        }
+      });
+
+      box.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+        pasted.split('').forEach((ch, i) => {
+          if (boxes[i]) boxes[i].value = ch;
+        });
+        if (boxes[Math.min(pasted.length, 5)]) boxes[Math.min(pasted.length, 5)].focus();
+      });
+    });
+
+    function setOtpState(state) {
+      const alertEl = document.getElementById('otp-alert');
+      const alertText = document.getElementById('otp-alert-text');
+      boxes.forEach(b => {
+        b.classList.remove('border-error', 'border-2');
+        b.classList.add('border-control-border', 'border');
+      });
+
+      if (state === 'invalid') {
+        alertEl.classList.remove('hidden');
+        alertEl.classList.add('flex');
+        alertText.textContent = 'The code you entered is incorrect. Please check and try again.';
+        boxes.forEach(b => {
+          b.classList.remove('border-control-border', 'border');
+          b.classList.add('border-error', 'border-2');
+        });
+      } else if (state === 'expired') {
+        alertEl.classList.remove('hidden');
+        alertEl.classList.add('flex');
+        alertText.textContent = 'This OTP has expired. Tap Resend OTP to get a new code.';
+        timer = 0;
+      } else {
+        alertEl.classList.add('hidden');
+        alertEl.classList.remove('flex');
+      }
+    }
+
+    function resendOtp() {
+      setOtpState('default');
+      boxes.forEach(b => b.value = '');
+      boxes[0].focus();
+      startCountdown();
+    }
+
+    function verifyOtp(e) {
+      e.preventDefault();
+      const code = boxes.map(b => b.value).join('');
+      if (code.length < 6) {
+        setOtpState('invalid');
+        return;
+      }
+      const btn = document.getElementById('verify-btn');
+      const spinner = document.getElementById('verify-spinner');
+      const label = document.getElementById('verify-label');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      label.textContent = 'Verifying...';
+      setTimeout(() => {
+        window.location.href = '../s5-create-account/CreateAccount.html';
+      }, 600);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C2-A — Hospital Appointment | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar + Step 2 of 6 -->
+    <header class="bg-surface border-b border-border px-lg pt-md pb-md flex flex-col gap-sm sticky top-0 z-20">
+      <div class="flex items-center justify-between min-h-[48px]">
+        <div class="flex items-center gap-sm">
+          <a href="../c1-choose-service/ChooseService.html?service=hospital" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="section" class="font-section text-section text-text">Hospital Appointment</h1>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Step 2 of 6</span>
+      </div>
+      <div class="w-full h-1.5 rounded-pill bg-background overflow-hidden" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="6">
+        <div class="w-2/6 h-full bg-primary rounded-pill"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-xxl">
+      <!-- Notice: Preference, not pre-confirmed -->
+      <div class="flex items-start gap-sm p-md rounded-lg bg-primary-container border border-border">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <p data-design-text-token="caption" class="font-caption text-caption text-text text-pretty">
+          Your selected date and time are preferences. Appointment slot confirmation is shared after booking.
+        </p>
+      </div>
+
+      <!-- Search and Select Hospital -->
+      <section class="flex flex-col gap-xs">
+        <label for="hospital-search" data-design-text-token="label" class="font-label text-label text-text">Search hospital <span class="text-error" aria-hidden="true">*</span></label>
+        <div class="flex items-center min-h-[52px] px-md rounded-md bg-surface border border-control-border focus-within:border-focus focus-within:ring-1 focus-within:ring-focus gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">search</span>
+          <input id="hospital-search" type="search" value="Apollo" oninput="filterHospitals(this.value)" placeholder="Search hospital or clinic name" class="w-full min-h-[48px] bg-transparent border-0 p-0 font-body text-body text-text focus:ring-0 focus:outline-none">
+        </div>
+
+        <!-- Search Results -->
+        <div id="hospital-results" class="flex flex-col gap-xs mt-xs">
+          <button type="button" onclick="pickHospital(this, &#39;Apollo Hospitals, Jubilee Hills&#39;)" class="hosp-item w-full text-left p-md rounded-md bg-primary-container border-2 border-primary flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Apollo Hospitals, Jubilee Hills</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Road No 72, Hyderabad • 4.2 km</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">check_circle</span>
+          </button>
+          <button type="button" onclick="pickHospital(this, &#39;Yashoda Hospitals, Somajiguda&#39;)" class="hosp-item w-full text-left p-md rounded-md bg-surface border border-border hover:border-control-border flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Yashoda Hospitals, Somajiguda</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Raj Bhavan Rd, Hyderabad • 6.5 km</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-transparent" aria-hidden="true">check_circle</span>
+          </button>
+        </div>
+
+        <!-- No Results State -->
+        <div id="hospital-empty" class="hidden p-md rounded-md bg-surface border border-border text-center">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">No matching hospitals found. Try a broader name or locality.</span>
+        </div>
+      </section>
+
+      <!-- Department & Doctor Preference -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Department <span class="text-error" aria-hidden="true">*</span></span>
+        <select class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+          <option>General Medicine</option>
+          <option>Cardiology</option>
+          <option>Orthopaedics</option>
+          <option>Neurology</option>
+          <option>Geriatrics</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Doctor preference (optional)</span>
+        <input type="text" placeholder="e.g., Dr. Kavitha Rao or Any available" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+      </label>
+
+      <!-- Preferred Date & Time -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Preferred appointment date <span class="text-error" aria-hidden="true">*</span></span>
+        <input type="date" value="2026-12-12" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border tabular-nums focus:border-focus focus:ring-1 focus:ring-focus">
+      </label>
+
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Preferred time slot <span class="text-error" aria-hidden="true">*</span></legend>
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" onclick="pickSlot(this)" class="slot-btn min-h-[48px] px-sm rounded-md bg-primary-container border-2 border-primary font-caption text-caption text-primary font-semibold tabular-nums">09:30 AM</button>
+          <button type="button" onclick="pickSlot(this)" class="slot-btn min-h-[48px] px-sm rounded-md bg-surface border border-border font-caption text-caption text-text tabular-nums">11:00 AM</button>
+          <button type="button" onclick="pickSlot(this)" class="slot-btn min-h-[48px] px-sm rounded-md bg-surface border border-border font-caption text-caption text-text tabular-nums">02:30 PM</button>
+        </div>
+      </fieldset>
+
+      <!-- Patient Name & Mobile -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Patient full name <span class="text-error" aria-hidden="true">*</span></span>
+        <input type="text" value="Raghavendra Rao" placeholder="Enter patient name" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Patient mobile number <span class="text-error" aria-hidden="true">*</span></span>
+        <div class="flex items-center min-h-[52px] rounded-md bg-surface border border-control-border overflow-hidden">
+          <span class="px-md py-md font-label text-label text-text border-r border-border bg-background tabular-nums">+91</span>
+          <input type="tel" inputmode="numeric" value="9849012345" maxlength="10" class="w-full min-h-[52px] px-md bg-transparent text-text font-body text-body border-0 focus:ring-0 tabular-nums">
+        </div>
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Additional notes (optional)</span>
+        <textarea rows="3" placeholder="e.g., Wheelchair needed at hospital entrance, follow-up visit" class="w-full p-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus"></textarea>
+      </label>
+    </main>
+
+    <!-- Sticky Continue -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <a href="../c3-service-preferences/ServicePreferences.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed transition-colors duration-quick ease-quick">
+        <span data-design-text-token="label">Continue</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function filterHospitals(q) {
+      const items = document.querySelectorAll('.hosp-item');
+      let shown = 0;
+      items.forEach(item => {
+        const match = item.textContent.toLowerCase().includes(q.toLowerCase());
+        item.classList.toggle('hidden', !match);
+        if (match) shown++;
+      });
+      document.getElementById('hospital-empty').classList.toggle('hidden', shown > 0);
+    }
+
+    function pickHospital(el) {
+      document.querySelectorAll('.hosp-item').forEach(i => {
+        i.classList.remove('bg-primary-container', 'border-2', 'border-primary');
+        i.classList.add('bg-surface', 'border', 'border-border');
+        i.querySelector('.material-symbols-outlined').classList.add('text-transparent');
+        i.querySelector('.material-symbols-outlined').classList.remove('text-primary');
+      });
+      el.classList.remove('bg-surface', 'border', 'border-border');
+      el.classList.add('bg-primary-container', 'border-2', 'border-primary');
+      el.querySelector('.material-symbols-outlined').classList.remove('text-transparent');
+      el.querySelector('.material-symbols-outlined').classList.add('text-primary');
+    }
+
+    function pickSlot(btn) {
+      document.querySelectorAll('.slot-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'border-2', 'border-primary', 'text-primary', 'font-semibold');
+        b.classList.add('bg-surface', 'border', 'border-border', 'text-text');
+      });
+      btn.classList.remove('bg-surface', 'border', 'border-border', 'text-text');
+      btn.classList.add('bg-primary-container', 'border-2', 'border-primary', 'text-primary', 'font-semibold');
+    }
+  </script>
+
+
+</body></html>

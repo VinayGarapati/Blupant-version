@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C13 — Rate &amp; Review | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between min-h-[56px]">
+      <h1 data-design-text-token="section" class="font-section text-section text-text">How was your experience?</h1>
+      <a href="../c14-invoice/Invoice.html" class="min-h-[48px] inline-flex items-center px-sm font-label text-label text-text-secondary hover:text-text">Skip</a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-xl px-lg py-lg pb-xxl">
+      <!-- Provider Summary -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex items-center gap-md">
+        <span class="w-14 h-14 rounded-pill bg-primary-container text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>
+        </span>
+        <div class="flex flex-col">
+          <h2 data-design-text-token="label" class="font-label text-label text-text">Karthik Reddy</h2>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Care Assistant • Booking #BP-4920</span>
+        </div>
+      </section>
+
+      <!-- 5 Interactive Rating Stars (None preselected) -->
+      <fieldset class="flex flex-col items-center gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text text-center mb-xs">Tap a star to rate</legend>
+        <div class="flex items-center justify-center gap-sm" id="star-row">
+          <button type="button" onclick="setStars(1)" aria-label="1 star" class="star-btn w-12 h-12 rounded-md bg-surface border border-border flex items-center justify-center text-control-border hover:border-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">star</span>
+          </button>
+          <button type="button" onclick="setStars(2)" aria-label="2 stars" class="star-btn w-12 h-12 rounded-md bg-surface border border-border flex items-center justify-center text-control-border hover:border-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">star</span>
+          </button>
+          <button type="button" onclick="setStars(3)" aria-label="3 stars" class="star-btn w-12 h-12 rounded-md bg-surface border border-border flex items-center justify-center text-control-border hover:border-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">star</span>
+          </button>
+          <button type="button" onclick="setStars(4)" aria-label="4 stars" class="star-btn w-12 h-12 rounded-md bg-surface border border-border flex items-center justify-center text-control-border hover:border-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">star</span>
+          </button>
+          <button type="button" onclick="setStars(5)" aria-label="5 stars" class="star-btn w-12 h-12 rounded-md bg-surface border border-border flex items-center justify-center text-control-border hover:border-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">star</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <!-- Optional Feedback Tags -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">What went well? (optional)</legend>
+        <div class="flex flex-wrap gap-sm">
+          <button type="button" onclick="toggleTag(this)" aria-pressed="false" class="min-h-[44px] px-md rounded-pill bg-surface border border-border font-caption text-caption text-text">Professional</button>
+          <button type="button" onclick="toggleTag(this)" aria-pressed="false" class="min-h-[44px] px-md rounded-pill bg-surface border border-border font-caption text-caption text-text">On time</button>
+          <button type="button" onclick="toggleTag(this)" aria-pressed="false" class="min-h-[44px] px-md rounded-pill bg-surface border border-border font-caption text-caption text-text">Helpful</button>
+          <button type="button" onclick="toggleTag(this)" aria-pressed="false" class="min-h-[44px] px-md rounded-pill bg-surface border border-border font-caption text-caption text-text">Good communication</button>
+          <button type="button" onclick="toggleTag(this)" aria-pressed="false" class="min-h-[44px] px-md rounded-pill bg-surface border border-border font-caption text-caption text-text">Respectful</button>
+        </div>
+      </fieldset>
+
+      <!-- Optional Written Review -->
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label" class="font-label text-label text-text">Additional feedback (optional)</span>
+        <textarea rows="3" placeholder="Share your experience to help us improve" class="w-full p-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus"></textarea>
+      </label>
+
+      <!-- Optional Tip Section (None preselected) -->
+      <fieldset class="flex flex-col gap-sm">
+        <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Add an optional tip (explicitly confirmed)</legend>
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" onclick="pickTip(this)" class="tip-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">₹50</button>
+          <button type="button" onclick="pickTip(this)" class="tip-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">₹100</button>
+          <button type="button" onclick="pickTip(this)" class="tip-btn min-h-[48px] rounded-md bg-surface border border-border font-label text-label text-text tabular-nums">₹200</button>
+        </div>
+      </fieldset>
+    </main>
+
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-border px-lg py-md">
+      <a href="../c14-invoice/Invoice.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">Submit review</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setStars(n) {
+      document.querySelectorAll('.star-btn').forEach((btn, idx) => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (idx < n) {
+          btn.classList.add('bg-primary-container', 'border-primary', 'text-primary');
+          btn.classList.remove('bg-surface', 'border-border', 'text-control-border');
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.classList.remove('bg-primary-container', 'border-primary', 'text-primary');
+          btn.classList.add('bg-surface', 'border-border', 'text-control-border');
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    }
+
+    function toggleTag(btn) {
+      const active = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!active));
+      btn.classList.toggle('bg-primary-container', !active);
+      btn.classList.toggle('border-primary', !active);
+      btn.classList.toggle('text-primary', !active);
+      btn.classList.toggle('bg-surface', active);
+      btn.classList.toggle('border-border', active);
+    }
+
+    function pickTip(btn) {
+      const wasSelected = btn.classList.contains('border-primary');
+      document.querySelectorAll('.tip-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'border-2', 'border-primary', 'text-primary');
+        b.classList.add('bg-surface', 'border', 'border-border', 'text-text');
+      });
+      if (!wasSelected) {
+        btn.classList.remove('bg-surface', 'border', 'border-border', 'text-text');
+        btn.classList.add('bg-primary-container', 'border-2', 'border-primary', 'text-primary');
+      }
+    }
+  </script>
+
+
+</body></html>

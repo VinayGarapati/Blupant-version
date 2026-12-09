@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S5 — Create Account | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="pt-sm pb-md flex items-center justify-between min-h-[56px]">
+      <!-- COMPONENT: button-icon -->
+      <a href="../s4-otp-verification/OtpVerification.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-quick ease-quick">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">
+        <span class="text-error" aria-hidden="true">*</span> Required fields
+      </span>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 flex flex-col gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h1 data-design-text-token="heading" class="font-heading text-heading text-text text-balance">Create your account</h1>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+          Tell us a little about yourself to set up your Blupant customer profile.
+        </p>
+      </div>
+
+      <form id="create-account-form" onsubmit="handleCreateAccount(event)" class="flex flex-col gap-xl" novalidate>
+        <!-- Full Name Input -->
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Full name <span class="text-error" aria-hidden="true">*</span></span>
+          <input id="fullname-input" type="text" placeholder="e.g., Ananya Sharma" aria-describedby="fullname-hint fullname-error" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border placeholder:text-text-secondary focus:border-focus focus:ring-1 focus:ring-focus focus:outline-none transition-colors duration-quick ease-quick">
+          <span id="fullname-hint" data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Used on your bookings and invoices</span>
+          <span id="fullname-error" role="alert" data-design-text-token="caption" class="hidden font-caption text-caption text-error items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            Please enter your full name.
+          </span>
+        </label>
+
+        <!-- Gender Selection with Inclusive Options -->
+        <fieldset class="flex flex-col gap-sm">
+          <legend data-design-text-token="label" class="font-label text-label text-text mb-xs">Gender <span class="text-error" aria-hidden="true">*</span></legend>
+          <div class="grid grid-cols-2 gap-sm">
+            <label class="gender-option flex items-center gap-sm min-h-[52px] px-md rounded-md bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+              <input type="radio" name="gender" value="woman" class="w-4 h-4 text-primary border-control-border focus:ring-focus">
+              <span data-design-text-token="label" class="font-label text-label text-text">Woman</span>
+            </label>
+            <label class="gender-option flex items-center gap-sm min-h-[52px] px-md rounded-md bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+              <input type="radio" name="gender" value="man" class="w-4 h-4 text-primary border-control-border focus:ring-focus">
+              <span data-design-text-token="label" class="font-label text-label text-text">Man</span>
+            </label>
+            <label class="gender-option flex items-center gap-sm min-h-[52px] px-md rounded-md bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+              <input type="radio" name="gender" value="non_binary" class="w-4 h-4 text-primary border-control-border focus:ring-focus">
+              <span data-design-text-token="label" class="font-label text-label text-text">Non-binary</span>
+            </label>
+            <label class="gender-option flex items-center gap-sm min-h-[52px] px-md rounded-md bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+              <input type="radio" name="gender" value="prefer_not_to_say" class="w-4 h-4 text-primary border-control-border focus:ring-focus">
+              <span data-design-text-token="caption" class="font-caption text-caption text-text">Prefer not to say</span>
+            </label>
+          </div>
+          <span id="gender-error" role="alert" data-design-text-token="caption" class="hidden font-caption text-caption text-error items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            Please select an option.
+          </span>
+        </fieldset>
+
+        <!-- Unchecked Terms & Privacy Consent Checkbox -->
+        <div class="flex flex-col gap-xs">
+          <!-- COMPONENT: checkbox-standard -->
+          <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="flex items-start gap-md min-h-[48px] py-xs cursor-pointer">
+            <input id="terms-checkbox" type="checkbox" name="terms" value="accepted" class="mt-0.5 w-5 h-5 rounded-sm border-control-border text-primary focus:ring-focus">
+            <span data-design-text-token="body" class="font-body text-body text-text text-pretty">
+              I agree to the <a href="../s9-settings/Settings.html" class="text-primary underline">Terms &amp; Conditions</a> and <a href="../s9-settings/Settings.html" class="text-primary underline">Privacy Policy</a> <span class="text-error" aria-hidden="true">*</span>
+            </span>
+          </label>
+          <span id="terms-error" role="alert" data-design-text-token="caption" class="hidden font-caption text-caption text-error items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            Please accept the Terms &amp; Conditions and Privacy Policy to continue.
+          </span>
+        </div>
+
+        <!-- Primary CTA: Continue -->
+        <div class="pt-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed active:bg-primary-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 transition-colors duration-quick ease-quick">
+            <span data-design-text-token="label">Continue</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="pt-lg pb-sm text-center">
+      <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">
+        New accounts are registered as Blupant Customer accounts.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('input[name="gender"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.gender-option').forEach(lbl => {
+          lbl.classList.remove('bg-primary-container', 'border-primary', 'border-2');
+          lbl.classList.add('bg-surface', 'border-border', 'border');
+        });
+        const parent = radio.closest('.gender-option');
+        parent.classList.remove('bg-surface', 'border-border', 'border');
+        parent.classList.add('bg-primary-container', 'border-primary', 'border-2');
+      });
+    });
+
+    function handleCreateAccount(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const nameInput = document.getElementById('fullname-input');
+      const nameErr = document.getElementById('fullname-error');
+      if (!nameInput.value.trim()) {
+        nameErr.classList.remove('hidden');
+        nameErr.classList.add('flex');
+        nameInput.classList.add('border-error', 'border-2');
+        valid = false;
+      } else {
+        nameErr.classList.add('hidden');
+        nameErr.classList.remove('flex');
+        nameInput.classList.remove('border-error', 'border-2');
+      }
+
+      const genderSelected = document.querySelector('input[name="gender"]:checked');
+      const genderErr = document.getElementById('gender-error');
+      if (!genderSelected) {
+        genderErr.classList.remove('hidden');
+        genderErr.classList.add('flex');
+        valid = false;
+      } else {
+        genderErr.classList.add('hidden');
+        genderErr.classList.remove('flex');
+      }
+
+      const termsChecked = document.getElementById('terms-checkbox').checked;
+      const termsErr = document.getElementById('terms-error');
+      if (!termsChecked) {
+        termsErr.classList.remove('hidden');
+        termsErr.classList.add('flex');
+        valid = false;
+      } else {
+        termsErr.classList.add('hidden');
+        termsErr.classList.remove('flex');
+      }
+
+      if (valid) {
+        window.location.href = '../s7-notifications/Notifications.html';
+      }
+    }
+  </script>
+
+
+</body></html>

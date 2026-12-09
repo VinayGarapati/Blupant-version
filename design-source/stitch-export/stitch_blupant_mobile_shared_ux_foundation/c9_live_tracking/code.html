@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C9 — Live Tracking | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Overlay Header -->
+    <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between min-h-[56px] z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../c8-provider-assigned/ProviderAssigned.html" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="label" class="font-label text-label text-text">Live tracking</h1>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">Booking #BP-4920</span>
+        </div>
+      </div>
+      <button type="button" onclick="alert(&#39;Emergency Guidance: Call 112 for local emergency services.&#39;)" class="inline-flex items-center gap-xs min-h-[40px] px-sm rounded-pill bg-error-container text-error font-caption text-caption font-semibold">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sos</span>
+        SOS
+      </button>
+    </header>
+
+    <!-- Map Section -->
+    <section class="relative flex-1 min-h-[300px] bg-primary-container overflow-hidden flex items-center justify-center" aria-label="Route map">
+      <!-- Clean Schematic Route Illustration -->
+      <svg class="w-full h-full min-h-[300px]" viewBox="0 0 390 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="390" height="320" fill="#E8F1FF"></rect>
+        <path d="M0 90H390M0 190H390M110 0V320M270 0V320" stroke="#D5DFEC" stroke-width="6"></path>
+        <path d="M90 230 C130 230, 150 150, 210 150 C250 150, 270 100, 300 100" stroke="#1456C0" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 6"></path>
+        <!-- Provider Marker -->
+        <circle cx="90" cy="230" r="14" fill="#1456C0" stroke="#FFFFFF" stroke-width="3"></circle>
+        <!-- Destination Marker -->
+        <circle cx="300" cy="100" r="14" fill="#08766D" stroke="#FFFFFF" stroke-width="3"></circle>
+      </svg>
+
+      <!-- Status Variant Switcher -->
+      <div class="absolute top-sm left-sm right-sm flex gap-xs overflow-x-auto">
+        <button type="button" onclick="setTrackState(&#39;way&#39;)" class="px-sm py-xs rounded-pill bg-surface border border-border font-caption text-caption text-text">On the way</button>
+        <button type="button" onclick="setTrackState(&#39;arrived&#39;)" class="px-sm py-xs rounded-pill bg-surface border border-border font-caption text-caption text-text">Arrived</button>
+        <button type="button" onclick="setTrackState(&#39;offline&#39;)" class="px-sm py-xs rounded-pill bg-surface border border-border font-caption text-caption text-text">Offline</button>
+      </div>
+
+      <!-- Recenter Control -->
+      <button type="button" aria-label="Recenter map" class="absolute bottom-md right-md w-12 h-12 rounded-md bg-surface border border-border text-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">my_location</span>
+      </button>
+    </section>
+
+    <!-- Bottom Information Sheet (24px top radius) -->
+    <section class="bg-surface border-t border-border rounded-t-xl px-lg pt-lg pb-xl flex flex-col gap-md z-20">
+      <div class="w-10 h-1 rounded-pill bg-border mx-auto" aria-hidden="true"></div>
+
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex flex-col">
+          <span id="trk-status" data-design-text-token="section" class="font-section text-section text-text">Provider on the way</span>
+          <span id="trk-eta" data-design-text-token="caption" class="font-caption text-caption text-primary tabular-nums">Estimated arrival: 8 mins • Updated just now</span>
+        </div>
+        <span id="trk-chip" class="px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption">Live</span>
+      </div>
+
+      <!-- Provider Mini Card -->
+      <div class="flex items-center justify-between gap-md p-md rounded-lg bg-background border border-border">
+        <div class="flex items-center gap-md">
+          <span class="w-11 h-11 rounded-pill bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label" class="font-label text-label text-text">Karthik Reddy</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Care Assistant • TS 09 EF 4120</span>
+          </div>
+        </div>
+        <div class="flex gap-xs">
+          <button type="button" aria-label="Call provider" class="w-11 h-11 rounded-md bg-surface border border-border text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+          </button>
+          <button type="button" aria-label="Chat with provider" class="w-11 h-11 rounded-md bg-surface border border-border text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-sm">
+        <span class="material-symbols-outlined text-[18px] text-text-secondary mt-0.5" aria-hidden="true">location_on</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Apollo Hospitals, Jubilee Hills, Hyderabad</span>
+      </div>
+
+      <a href="../c10-start-service-otp/StartServiceOtp.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+        <span data-design-text-token="label">View Start Service OTP</span>
+      </a>
+    </section>
+  </div>
+
+  <script>
+    function setTrackState(st) {
+      const s = document.getElementById('trk-status');
+      const e = document.getElementById('trk-eta');
+      const c = document.getElementById('trk-chip');
+      if (st === 'arrived') {
+        s.textContent = 'Provider has arrived';
+        e.textContent = 'At Apollo Hospitals entrance • Share Start OTP';
+        c.textContent = 'Arrived';
+        c.className = 'px-sm py-xs rounded-pill bg-success-container text-success font-caption text-caption';
+      } else if (st === 'offline') {
+        s.textContent = 'Location unavailable';
+        e.textContent = 'Last confirmed update: 4 mins ago • Call for status';
+        c.textContent = 'Stale';
+        c.className = 'px-sm py-xs rounded-pill bg-warning-container text-warning font-caption text-caption';
+      } else {
+        s.textContent = 'Provider on the way';
+        e.textContent = 'Estimated arrival: 8 mins • Updated just now';
+        c.textContent = 'Live';
+        c.className = 'px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption';
+      }
+    }
+  </script>
+
+
+</body></html>

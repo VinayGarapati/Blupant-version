@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S2 — Language Selection | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="pt-sm pb-lg flex items-center justify-between min-h-[56px]">
+      <span data-design-text-token="section" class="font-section text-section text-primary">Blupant</span>
+      <span class="inline-flex items-center gap-xs text-text-secondary font-caption text-caption">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+        <span data-design-text-token="caption">Language</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h1 data-design-text-token="heading" class="font-heading text-heading text-text text-balance">Choose your language</h1>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+          Select the language you are most comfortable with. You can change this anytime in Settings.
+        </p>
+      </div>
+
+      <!-- Language Radio Cards -->
+      <!-- COMPONENT: radio-standard -->
+      <fieldset data-component-id="radio-standard" data-component-type="radio" data-component-variant="standard" class="flex flex-col gap-md">
+        <legend class="sr-only">Choose your language</legend>
+
+        <label id="lang-card-en" onclick="selectLanguage(&#39;en&#39;)" class="flex items-center justify-between min-h-[76px] px-lg py-md rounded-lg bg-primary-container border-2 border-primary cursor-pointer transition-colors duration-quick ease-quick">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="section" class="font-section text-section text-text">English</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Continue in English</span>
+          </div>
+          <input type="radio" name="language" value="en" checked class="w-5 h-5 text-primary border-control-border focus:ring-focus">
+        </label>
+
+        <label id="lang-card-te" onclick="selectLanguage(&#39;te&#39;)" class="flex items-center justify-between min-h-[76px] px-lg py-md rounded-lg bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="section" lang="te" class="font-section text-section text-text" style="font-family: &#39;Noto Sans Telugu&#39;, &#39;Inter&#39;, sans-serif;">తెలుగు</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Telugu</span>
+          </div>
+          <input type="radio" name="language" value="te" class="w-5 h-5 text-primary border-control-border focus:ring-focus">
+        </label>
+
+        <label id="lang-card-hi" onclick="selectLanguage(&#39;hi&#39;)" class="flex items-center justify-between min-h-[76px] px-lg py-md rounded-lg bg-surface border border-border hover:border-control-border cursor-pointer transition-colors duration-quick ease-quick">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="section" lang="hi" class="font-section text-section text-text" style="font-family: &#39;Noto Sans Devanagari&#39;, &#39;Inter&#39;, sans-serif;">हिंदी</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Hindi</span>
+          </div>
+          <input type="radio" name="language" value="hi" class="w-5 h-5 text-primary border-control-border focus:ring-focus">
+        </label>
+      </fieldset>
+    </main>
+
+    <!-- Sticky Bottom Action -->
+    <footer class="pt-xl pb-sm">
+      <!-- COMPONENT: button-primary -->
+      <a href="../s3-login/Login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed active:bg-primary-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 transition-colors duration-quick ease-quick">
+        <span data-design-text-token="label">Continue</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function selectLanguage(code) {
+      const codes = ['en', 'te', 'hi'];
+      codes.forEach(c => {
+        const card = document.getElementById('lang-card-' + c);
+        const input = card.querySelector('input[type="radio"]');
+        if (c === code) {
+          input.checked = true;
+          card.classList.remove('bg-surface', 'border', 'border-border');
+          card.classList.add('bg-primary-container', 'border-2', 'border-primary');
+        } else {
+          card.classList.remove('bg-primary-container', 'border-2', 'border-primary');
+          card.classList.add('bg-surface', 'border', 'border-border');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

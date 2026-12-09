@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S8 — Help &amp; Support | Blupant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1456C0',
+        'primary-pressed': '#10449A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F1FF',
+        'secondary': '#08766D',
+        'secondary-container': '#E4F5F1',
+        'background': '#F6F8FC',
+        'surface': '#FFFFFF',
+        'text': '#13243B',
+        'text-secondary': '#465B73',
+        'border': '#D5DFEC',
+        'control-border': '#72839A',
+        'success': '#136B46',
+        'success-container': '#E6F6ED',
+        'warning': '#855100',
+        'warning-container': '#FFF2D5',
+        'error': '#B42335',
+        'error-container': '#FDECEF',
+        'disabled': '#E5EAF1',
+        'disabled-text': '#53647A',
+        'focus': '#1456C0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'amount': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'heading': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'amount': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'quick': '150ms',
+        'standard': '220ms',
+      },
+      transitionTimingFunction: {
+        'quick': 'ease-out',
+        'standard': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="pt-sm pb-md flex items-center justify-between min-h-[56px]">
+      <div class="flex items-center gap-sm">
+        <button type="button" id="sup-back-btn" onclick="handleSupBack()" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 -ml-sm rounded-md text-text hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 id="sup-header-title" data-design-text-token="section" class="font-section text-section text-text">Help &amp; support</h1>
+      </div>
+    </header>
+
+    <!-- Sub-view Switcher for Prototype Inspection -->
+    <div class="pb-lg">
+      <div class="grid grid-cols-4 gap-xs p-xs rounded-lg bg-surface border border-border" role="tablist" aria-label="Support views">
+        <button type="button" id="sup-tab-overview" onclick="setSupView(&#39;overview&#39;)" class="min-h-[40px] px-xs rounded-md bg-primary text-on-primary font-caption text-caption font-semibold">Home</button>
+        <button type="button" id="sup-tab-raise" onclick="setSupView(&#39;raise&#39;)" class="min-h-[40px] px-xs rounded-md text-text-secondary font-caption text-caption font-semibold">New query</button>
+        <button type="button" id="sup-tab-confirm" onclick="setSupView(&#39;confirm&#39;)" class="min-h-[40px] px-xs rounded-md text-text-secondary font-caption text-caption font-semibold">Confirmed</button>
+        <button type="button" id="sup-tab-detail" onclick="setSupView(&#39;detail&#39;)" class="min-h-[40px] px-xs rounded-md text-text-secondary font-caption text-caption font-semibold">Details</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Overview -->
+    <main id="sup-view-overview" class="flex-1 flex flex-col gap-xl">
+      <p data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+        Need help with a booking, payment, or your account? Reach our support team anytime.
+      </p>
+
+      <!-- Three Prominent Support Options -->
+      <section class="grid grid-cols-3 gap-sm" aria-label="Support channels">
+        <button type="button" onclick="setSupView(&#39;raise&#39;)" class="bg-surface border border-border hover:border-primary rounded-lg p-sm flex flex-col items-center justify-center gap-sm min-h-[104px] transition-colors duration-quick ease-quick">
+          <span class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit_note</span>
+          </span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text text-center font-semibold">Raise a query</span>
+        </button>
+
+        <a href="tel:+911800000000" class="bg-surface border border-border hover:border-primary rounded-lg p-sm flex flex-col items-center justify-center gap-sm min-h-[104px] transition-colors duration-quick ease-quick">
+          <span class="w-10 h-10 rounded-md bg-secondary-container text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">call</span>
+          </span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text text-center font-semibold">Call us</span>
+        </a>
+
+        <button type="button" onclick="setSupView(&#39;raise&#39;)" class="bg-surface border border-border hover:border-primary rounded-lg p-sm flex flex-col items-center justify-center gap-sm min-h-[104px] transition-colors duration-quick ease-quick">
+          <span class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat</span>
+          </span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text text-center font-semibold">Chat</span>
+        </button>
+      </section>
+
+      <!-- Existing Support Ticket List -->
+      <section class="flex flex-col gap-md">
+        <h2 data-design-text-token="label" class="font-label text-label text-text-secondary">Your support tickets</h2>
+
+        <!-- Open Ticket -->
+        <button type="button" onclick="setSupView(&#39;detail&#39;)" class="w-full text-left bg-surface border border-border hover:border-control-border rounded-lg p-lg flex flex-col gap-sm transition-colors duration-quick ease-quick">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-SUP-9012 • Booking #BP-4920</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-warning-container text-warning font-caption text-caption font-semibold">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_checked</span>
+              Open
+            </span>
+          </div>
+          <h3 data-design-text-token="label" class="font-label text-label text-text">Schedule time adjustment request</h3>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Submitted today, 11:05 AM</span>
+        </button>
+
+        <!-- In Progress Ticket -->
+        <button type="button" onclick="setSupView(&#39;detail&#39;)" class="w-full text-left bg-surface border border-border hover:border-control-border rounded-lg p-lg flex flex-col gap-sm transition-colors duration-quick ease-quick">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-SUP-8821 • Payment</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption font-semibold">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">sync</span>
+              In progress
+            </span>
+          </div>
+          <h3 data-design-text-token="label" class="font-label text-label text-text">Payment refund status inquiry</h3>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Updated yesterday, 04:15 PM</span>
+        </button>
+
+        <!-- Resolved Ticket -->
+        <button type="button" onclick="setSupView(&#39;detail&#39;)" class="w-full text-left bg-surface border border-border hover:border-control-border rounded-lg p-lg flex flex-col gap-sm transition-colors duration-quick ease-quick">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-SUP-8540 • Account</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-success-container text-success font-caption text-caption font-semibold">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              Resolved
+            </span>
+          </div>
+          <h3 data-design-text-token="label" class="font-label text-label text-text">Language preference update help</h3>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Resolved 03 Dec 2026</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- VIEW 2: Raise a query -->
+    <main id="sup-view-raise" class="hidden flex-1 flex-col gap-lg">
+      <form onsubmit="submitQuery(event)" class="flex flex-col gap-lg">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Issue category <span class="text-error" aria-hidden="true">*</span></span>
+          <select class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus">
+            <option>Booking &amp; scheduling</option>
+            <option>Payment &amp; refund</option>
+            <option>Service quality issue</option>
+            <option>Account &amp; profile</option>
+            <option>Safety concern</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Linked booking reference (optional)</span>
+          <input type="text" value="BP-4920" placeholder="e.g., BP-4920" class="w-full min-h-[52px] px-md rounded-md bg-surface text-text font-body text-body border border-control-border tabular-nums focus:border-focus focus:ring-1 focus:ring-focus">
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Describe your issue <span class="text-error" aria-hidden="true">*</span></span>
+          <textarea rows="4" required placeholder="Share details so our team can assist you quickly..." class="w-full p-md rounded-md bg-surface text-text font-body text-body border border-control-border focus:border-focus focus:ring-1 focus:ring-focus"></textarea>
+        </label>
+
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Photo attachment (optional)</span>
+          <label class="flex items-center justify-center gap-sm min-h-[52px] px-lg rounded-md bg-surface border border-dashed border-control-border text-primary font-label text-label cursor-pointer hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_photo_alternate</span>
+            <span data-design-text-token="label">Attach photo or receipt</span>
+            <input type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label text-text">Callback number <span class="text-error" aria-hidden="true">*</span></span>
+          <div class="flex items-center min-h-[52px] rounded-md bg-surface border border-control-border overflow-hidden">
+            <span class="px-md py-md font-label text-label text-text border-r border-border bg-background tabular-nums">+91</span>
+            <input type="tel" inputmode="numeric" value="9876544321" class="w-full min-h-[52px] px-md bg-transparent text-text font-body text-body border-0 focus:ring-0 tabular-nums">
+          </div>
+        </label>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+          <span data-design-text-token="label">Submit query</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- VIEW 3: Ticket confirmation -->
+    <main id="sup-view-confirm" class="hidden flex-1 flex-col items-center justify-center text-center gap-xl py-xl">
+      <div class="w-16 h-16 rounded-xl bg-success-container text-success flex items-center justify-center border border-border">
+        <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+      </div>
+      <div class="flex flex-col gap-sm max-w-[290px]">
+        <h2 data-design-text-token="heading" class="font-heading text-heading text-text">Query submitted</h2>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">
+          We have received your request. Our support team will review and respond shortly.
+        </p>
+      </div>
+      <div class="w-full bg-surface border border-border rounded-lg p-lg flex flex-col gap-xs">
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Ticket reference number</span>
+        <span data-design-text-token="section" class="font-section text-section text-primary tabular-nums">#BP-SUP-9045</span>
+      </div>
+      <div class="w-full flex flex-col gap-sm">
+        <button type="button" onclick="setSupView(&#39;detail&#39;)" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-pressed">
+          <span data-design-text-token="label">View ticket</span>
+        </button>
+        <button type="button" onclick="setSupView(&#39;overview&#39;)" class="w-full inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-surface text-primary border border-primary font-label text-label hover:bg-primary-container">
+          <span data-design-text-token="label">Back to Help &amp; support</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- VIEW 4: Ticket details -->
+    <main id="sup-view-detail" class="hidden flex-1 flex-col gap-lg">
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">#BP-SUP-8821</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-primary-container text-primary font-caption text-caption font-semibold">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">sync</span>
+            In progress
+          </span>
+        </div>
+        <h2 data-design-text-token="section" class="font-section text-section text-text">Payment refund status inquiry</h2>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary">
+          Linked booking: <strong class="font-semibold text-text tabular-nums">#BP-4815</strong> • Category: Payment &amp; refund
+        </p>
+      </article>
+
+      <!-- Ticket Status Timeline -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <h3 data-design-text-token="label" class="font-label text-label text-text">Status timeline</h3>
+        <ol class="flex flex-col gap-md">
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-pill bg-success-container text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">Ticket opened</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">07 Dec 2026, 11:20 AM</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-pill bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text">In progress</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Assigned to Blupant support specialist</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-pill bg-disabled text-disabled-text flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label" class="font-label text-label text-text-secondary">Resolved</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Pending confirmation</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Support Updates -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-sm">
+        <h3 data-design-text-token="label" class="font-label text-label text-text">Support updates</h3>
+        <div class="p-md rounded-md bg-background border border-border flex flex-col gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Blupant Support • Yesterday, 04:15 PM</span>
+          <p data-design-text-token="body" class="font-body text-body text-text text-pretty">
+            We have verified your payment reference and forwarded the refund request for processing. We will notify you once completed.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const supTitles = {
+      overview: 'Help & support',
+      raise: 'Raise a query',
+      confirm: 'Query submitted',
+      detail: 'Ticket details'
+    };
+
+    function setSupView(view) {
+      ['overview', 'raise', 'confirm', 'detail'].forEach(v => {
+        const el = document.getElementById('sup-view-' + v);
+        el.classList.toggle('hidden', v !== view);
+        el.classList.toggle('flex', v === view);
+
+        const tab = document.getElementById('sup-tab-' + v);
+        if (v === view) {
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-text-secondary');
+        } else {
+          tab.classList.remove('bg-primary', 'text-on-primary');
+          tab.classList.add('text-text-secondary');
+        }
+      });
+      document.getElementById('sup-header-title').textContent = supTitles[view];
+    }
+
+    function handleSupBack() {
+      const overviewVisible = !document.getElementById('sup-view-overview').classList.contains('hidden');
+      if (!overviewVisible) {
+        setSupView('overview');
+      } else {
+        window.location.href = '../s9-settings/Settings.html';
+      }
+    }
+
+    function submitQuery(e) {
+      e.preventDefault();
+      setSupView('confirm');
+    }
+  </script>
+
+
+</body></html>
