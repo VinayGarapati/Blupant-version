@@ -1,0 +1,13 @@
+[build]
+  base = "frontend"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app fallback so client-side routes (e.g. /customer/bookings) load on refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
